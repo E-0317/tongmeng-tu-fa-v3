@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同盟土法 V3</title>
+<meta name="description" content="同盟土法 V3・同盟法規即時查閱系統">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f7f4;color:#1e293b;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:1150px;margin:auto;padding:28px 20px 48px}
+.card{background:#fff;border:1px solid #e7e2d9;border-radius:24px;box-shadow:0 10px 30px rgba(30,41,59,.07)}
+header{overflow:hidden}.bar{height:6px;background:linear-gradient(90deg,#f59e0b,#ea580c,#dc2626)}
+.head{padding:28px}.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.date{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}.sync{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}h1{font-size:42px;margin:14px 0 8px;letter-spacing:.02em}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 16px;font-weight:700}
+.btn{background:#fff;border:1px solid #cbd5e1;color:#1e293b}.dark{background:#0f172a;color:#fff;border:1px solid #0f172a}.orange{background:#ea580c;color:#fff;border:1px solid #ea580c}
+.notice{margin-top:18px;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:16px 18px}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.info div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
+.info small{color:#64748b;font-weight:700}.info strong{display:block;margin-top:4px}
+.toolbar{position:sticky;top:0;z-index:10;margin:22px -20px 8px;padding:14px 20px;background:rgba(248,247,244,.92);backdrop-filter:blur(10px)}
+.search{position:relative}.search input{width:100%;padding:15px 46px 15px 18px;border:1px solid #e2e8f0;border-radius:16px;background:#f1f5f9;font:inherit}
+.clear{position:absolute;right:8px;top:7px;border:0;background:transparent;font-size:20px;padding:4px 10px;display:none}
+.row{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.chip,.nav{white-space:nowrap;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #e2e8f0;color:#334155;text-decoration:none;font-weight:700;font-size:14px}
+.chip.active{background:#c2410c;color:#fff;border-color:#c2410c}.nav:first-child{background:#334155;color:#fff}
+.banner{display:none;margin:14px 0;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 16px;justify-content:space-between;gap:12px;align-items:center}
+section{scroll-margin-top:190px;margin-top:30px}.chhead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e7e2d9;padding-bottom:10px}
+h2{margin:0;font-size:26px}h2 span{color:#ea580c;margin-right:10px}.count{background:#fff7ed;color:#9a3412;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+article{padding:24px;margin-top:16px}.badge{display:inline-block;background:#ffedd5;color:#9a3412;border-radius:999px;padding:3px 12px;font-weight:900}
+article h3{display:inline-block;margin:0 0 0 10px;font-size:22px}.label{font-weight:900;margin:18px 0 6px}.label.red{color:#be123c}
+ol,ul{margin:6px 0;padding-left:24px}li{margin:6px 0}.penalty{background:#fff1f2;border:1px solid #ffe4e6;border-radius:16px;padding:10px 18px}
+mark{background:#fde68a;padding:0 2px;border-radius:3px}.appendix{background:#0f172a;color:#fff;border-radius:24px;padding:28px;margin-top:34px}
+footer{text-align:center;color:#64748b;margin-top:28px;font-size:14px}.empty{text-align:center;padding:56px 20px;display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:#111827;color:#fff;padding:12px 20px;border-radius:999px;transition:.3s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:40;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}.dialog{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:28px}
+.dialog input,.dialog textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;margin:8px 0}
+.dialog textarea{min-height:90px}.dialog .actions{justify-content:flex-end}
+@media(max-width:760px){.info{grid-template-columns:1fr}h1{font-size:34px}.head{padding:22px}section{scroll-margin-top:205px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="card"><div class="bar"></div><div class="head">
+<div class="pills"><span class="pill date">📅 生效日期：26年11月20日</span><span class="pill sync"><span class="dot"></span>靜態版・本機編輯</span></div>
+<div class="top"><h1>同盟土法 V3</h1><div class="actions"><button class="btn" id="copyBtn">⧉ 一鍵複製文字版</button><button class="dark" id="adminBtn">🔒 管理員修改</button></div></div>
+<div class="notice"><strong>生效公告：</strong>不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置</div>
+<div class="info">
+<div><small>🌐 適用地區</small><strong>全地圖</strong></div>
+<div><small>🛡 主責土地官</small><strong>暫無 接受自薦（目前由盟主代理）</strong></div>
+<div><small>👥 代理土地官</small><strong>暫無 接受自薦</strong></div>
+<div><small>✒ 著作人</small><strong>鯊</strong></div>
+</div></div></header>
+
+<div class="toolbar">
+<div class="search"><input id="q" placeholder="搜尋章節、條號（如 第5條）或關鍵字（如 銅地、偷跑、下野、罰款、飛地）..."><button class="clear" id="clearBtn">×</button></div>
+<div class="row" id="chips"></div><div class="row" id="nav"></div>
+</div>
+<div class="banner" id="banner"><span id="bannerText"></span><button class="btn" id="bannerClear">清除篩選</button></div>
+<div id="content"></div>
+<div class="card empty" id="empty"><h2>找不到符合的條例</h2><p id="emptyText"></p><p>請嘗試更換關鍵字，或點擊下方按鈕顯示全部法規。</p><button class="orange" onclick="setQuery('')">顯示全部條例</button></div>
+
+<div class="appendix" id="appendix-section"><h2>⚖ 附則</h2><ol>
+<li>本法令解釋權歸［管理層］所有。</li>
+<li>官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。</li></ol></div>
+<footer>同盟土法 V3・同盟法規即時查閱系統</footer>
+</main>
+
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_DATA=[
+{chapter:"第一章",title:"土地權屬規範",articles:[
+{n:1,title:"主城保護區",core:["主城周邊 3 格、分城周邊 1 格劃為「保地」，無論土地等級，禁止任何盟友「飛地」或「連地佔領」（經同意除外，超時不適用）。","例外：能提供「佔領時間截圖」證明自身早於城主遷城者，可保留原有土地。","若主城保地區域重疊，則採「先到先得」原則。"],penalty:[]},
+{n:2,title:"圈地禁令",core:["嚴禁包圍高級資源地（7-10級）之「圈地行為」。","認定標準：凡利用自身土地、建築、地形或聯合小號，將所有可連接入口封死（含僅留 1 格但無法正常連地之惡意卡位），皆屬圈地。"],penalty:[]}]},
+{chapter:"第二章",title:"飛地與糾紛處理",articles:[
+{n:3,title:"飛地限制",core:["一般土地飛地規則：須向目標地持有者發送申請；超時未回應（6小時）視為「默許」，但需截圖存證。（接戰時會因應情況更改飛地限制；凌晨 00:00–08:00 不計算在詢問時間內）","舉證責任：「申訴方」需提供佔領時間戳、官員申報記錄、土地連接地圖；「被申訴方」可反駁證據，否則視為違規。"],penalty:[]},
+{n:4,title:"飛地累犯處罰",core:[],penalty:["初犯：警告＋強制放地","再犯：下野 48 小時＋資源罰款","三犯：永久踢除＋全盟通緝","註：拒不放地或逾期未放地者，直接升級至下一階段處罰。"]}]},
+{chapter:"第三章",title:"銅地佔領",articles:[
+{n:5,title:"銅地規定",core:["八銅最多為 10 塊。","九銅、十銅為國家資源，禁打。符合戰功或鋪路貢獻門檻者，可向盟主申請，經核准後方可佔領。"],penalty:["超打八銅者：24 小時內放棄超額銅地，每超額 1 塊罰款四資各 50 萬。","偷打九、十銅者：12 小時內強制放地，並罰款四資各 50 萬（合計 200 萬）；再犯者直接下野 48 小時。"]}]},
+{chapter:"第四章",title:"攻城紀律",articles:[
+{n:6,title:"攻城",core:["攻城時必須嚴格按照指揮官規定，於準確時間秒壓，嚴禁偷跑。"],penalty:["偷跑者按提前秒數計算，每秒罰款「四資各 2 萬」。","情節嚴重（如導致搶尾刀失敗或重大戰損）者，管理層得依第 11 條加罰至下野 48 小時。"]}]},
+{chapter:"第五章",title:"工程車管理條例",articles:[
+{n:7,title:"鋪路權屬",core:["優先服務「州戰推進」「關卡突破」等集體目標，禁止用於個人資源地擴張（管理層允許除外）。","工程車鋪路地段為「公用」，不設飛地限制。","佔領規則：鋪路終點土地適用「先到先得」原則；嚴禁「站地不佔」卡位行為，部隊抵達目標地後，若停留或戰平超過 10 分鐘仍未完成佔領（不含正常行軍時間），視同自動放棄，他人可直接接手。"],penalty:["違規用於個人擴張者：沒收當季鋪路權並罰款四資各 25 萬。"]}]},
+{chapter:"第六章",title:"資州遷城",articles:[
+{n:8,title:"資州遷城",core:["資源州遷城屆時依管理層公告之名單、指定時間及指定區域執行，所有盟友嚴禁以任何私人理由擅自遷城至非指定區域。"],penalty:["違規者上繳資源「四資各 75 萬，合計 300 萬」，且須於 72 小時（冷卻結束）後立刻遷離，並不得佔領任何資州土地。","拒不繳款或逾期未遷離者，全盟公告並直接下野 48 小時，期間不保護任何領地，且不免除原定罰款。"]}]},
+{chapter:"第七章",title:"開戰及勢力值規範",articles:[
+{n:9,title:"開戰及勢力值注意事項",core:["開戰前勢力值限制 25,000，門神 28,000；開戰後根據戰況再作調整，並另行公告。","戰區不限制任何接地，但嚴禁「戰場吸血行為」：凡當週戰功未達同盟公告之最低標準，且無鋪路／清低等地紀錄，卻直接搶佔前線高等地（6-10級）者。"],penalty:["勢力值超標者：24 小時內須自行放地降至標準以下，並按每超標 1,000 勢力值（未滿 500 以 500 計）罰款四資各 10 萬。","戰場吸血經查證屬實：初犯罰款四資各 20 萬，12 小時內返還高地；再犯直接永久下野。"]}]},
+{chapter:"第八章",title:"糾紛仲裁",articles:[
+{n:10,title:"爭議處理流程",core:["雙方先進行「私訊協商」（須保留完整對話截圖）。","協商無果者，備齊第 3 條規定之證據提交給「土地官」進行初審裁定。","若涉案人為土地官本人，應迴避並直接由「代理土地官」或「盟主」審理。"],penalty:[]}]},
+{chapter:"第九章",title:"罰則與上訴及豁免",articles:[
+{n:11,title:"執法程序",core:["罰款繳納規範：所有罰款須於裁定公告後「24 小時內」繳清至同盟倉庫。本法已明定金額之罰則一律照章執行，不得私自減免；僅於「本法未明定金額」或「情節特別重大須加重處罰」時，由盟主、副盟、土地官三人","覆議（上訴）機制：對土地官之初審處分不服者，可於「24 小時內」檢附新證據向「盟主／副盟」提出覆議（原裁定之土地官不得參與覆議表決），覆議結果為最終裁定，不得再行上訴。"],penalty:["逾期未繳罰款者：直接處以下野 48 小時（不保護領地）並加倍罰款；拒不執行者永久踢除。"]},
+{n:12,title:"特殊豁免",core:["以下情況免責：遊戲系統 BUG 導致異常佔地。"],penalty:[]}]}
+];
+let DATA=JSON.parse(localStorage.getItem("tuFaData")||"null")||structuredClone(DEFAULT_DATA);
+const chips=["全部","保地","飛地","銅地","攻城","工程車","遷城","勢力值","罰則","上訴"];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hl(s,q){s=esc(s);if(!q)return s;return s.split(esc(q)).join("<mark>"+esc(q)+"</mark>")}
+function render(){
+ const q=$("q").value.trim();let total=0,html="";
+ DATA.forEach((ch,i)=>{
+  const arts=ch.articles.filter(a=>!q||JSON.stringify([ch.chapter,ch.title,"第"+a.n+"條",a]).includes(q));
+  if(!arts.length)return;total+=arts.length;
+  html+=`<section id="ch-section-${i}"><div class="chhead"><h2><span>${hl(ch.chapter,q)}</span>${hl(ch.title,q)}</h2><span class="count">共 ${arts.length} 條</span></div>`;
+  arts.forEach(a=>{
+   html+=`<article class="card"><span class="badge">第${a.n}條</span><h3>${hl(a.title,q)}</h3>`;
+   if(a.core.length)html+=`<div class="label">核心規則</div><ol>${a.core.map(x=>`<li>${hl(x,q)}</li>`).join("")}</ol>`;
+   if(a.penalty.length)html+=`<div class="label red">⚠ 違規罰則／注意事項</div><div class="penalty"><ul>${a.penalty.map(x=>`<li>${hl(x,q)}</li>`).join("")}</ul></div>`;
+   html+="</article>";
+  });html+="</section>";
+ });
+ $("content").innerHTML=html;
+ $("banner").style.display=q?"flex":"none";
+ $("bannerText").textContent=q?`搜尋「${q}」：找到 ${total} 筆相關條例`:"";
+ $("empty").style.display=q&&!total?"block":"none";
+ $("emptyText").textContent=q?`找不到符合「${q}」的條例`:"";
+ $("clearBtn").style.display=q?"block":"none";
+ document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.textContent===(q||"全部")));
+}
+function setQuery(v){$("q").value=v;render()}
+$("chips").innerHTML=chips.map(c=>`<button class="chip" onclick="setQuery('${c==="全部"?"":c}')">${c}</button>`).join("");
+$("nav").innerHTML=DATA.map((ch,i)=>`<a class="nav" href="#ch-section-${i}">${ch.chapter} ${ch.title}</a>`).join("")+`<a class="nav" href="#appendix-section">附則</a>`;
+$("q").addEventListener("input",render);
+$("clearBtn").onclick=()=>setQuery("");$("bannerClear").onclick=()=>setQuery("");
+function plainText(){
+ let t="同盟土法 V3\n生效日期：26年11月20日\n生效公告：不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置\n";
+ DATA.forEach(ch=>{t+=`\n${ch.chapter} ${ch.title}\n`;ch.articles.forEach(a=>{t+=`\n第${a.n}條 ${a.title}\n`;a.core.forEach((x,i)=>t+=`${i+1}. ${x}\n`);a.penalty.forEach(x=>t+=`• ${x}\n`)})});
+ return t+"\n附則\n1. 本法令解釋權歸［管理層］所有。\n2. 官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。";
+}
+function toast(msg){$("toast").textContent="✓ "+msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+$("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(plainText());toast("已複製完整文字版法規，可直接貼上至群組！")};
+// Admin: password is set locally on first use; edits are stored only in this browser.
+// For shared live editing, connect a backend (e.g. Supabase/Firebase) with server-side auth.
+async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function closeModal(){$("modal").classList.remove("open")}
+$("adminBtn").onclick=()=>{
+ const has=localStorage.getItem("tuFaAdminHash");
+ $("dialog").innerHTML=`<h2>🔒 管理員驗證</h2><p>${has?"請輸入管理員密碼以進入法規編輯模式。":"首次使用：請設定本機管理員密碼（只儲存在此瀏覽器）。"}</p><input type="password" id="pw" placeholder="請輸入密碼..."><div class="actions"><button class="btn" onclick="closeModal()">取消</button><button class="orange" id="pwOk">確認進入</button></div>`;
+ $("modal").classList.add("open");
+ $("pwOk").onclick=async()=>{
+  const v=$("pw").value;if(!v)return alert("請輸入密碼");
+  const h=await hash(v);
+  if(!has)localStorage.setItem("tuFaAdminHash",h);
+  else if(h!==has)return alert("密碼錯誤");
+  editMode();
+ };
+};
+function editMode(){
+ $("dialog").innerHTML=`<h2>法規編輯模式（本機）</h2><p>每行一項。儲存後只會在此瀏覽器生效；要全盟同步，請把修改提交到 GitHub 後由 Vercel 重新部署。</p>`+
+ DATA.flatMap((ch,ci)=>ch.articles.map((a,ai)=>`<h3>第${a.n}條 ${esc(a.title)}</h3><label>核心規則<textarea data-c="${ci}" data-a="${ai}" data-k="core">${esc(a.core.join("\n"))}</textarea></label><label>違規罰則／注意事項<textarea data-c="${ci}" data-a="${ai}" data-k="penalty">${esc(a.penalty.join("\n"))}</textarea></label>`)).join("")+
+ `<div class="actions"><button class="btn" id="resetBtn">回復預設</button><button class="btn" onclick="closeModal()">取消</button><button class="orange" id="saveBtn">儲存</button></div>`;
+ $("saveBtn").onclick=()=>{document.querySelectorAll("textarea").forEach(t=>{DATA[t.dataset.c].articles[t.dataset.a][t.dataset.k]=t.value.split("\n").map(x=>x.trim()).filter(Boolean)});localStorage.setItem("tuFaData",JSON.stringify(DATA));render();closeModal();toast("已儲存（本機）")};
+ $("resetBtn").onclick=()=>{localStorage.removeItem("tuFaData");DATA=structuredClone(DEFAULT_DATA);render();closeModal();toast("已回復預設")};
+}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+render();
+</script>
+</body>
+</html>
