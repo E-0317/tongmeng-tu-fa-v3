@@ -57,11 +57,11 @@ footer{text-align:center;color:#78716c;margin-top:28px;font-size:13px}
 <header>
 <div class="eyebrow">同盟法規・即時查閱</div>
 <h1>同盟土法 V3</h1>
-<div class="meta"><span>生效日期：26年11月20日</span><span>適用地區：全地圖</span><span>著作人：鯊</span></div>
-<div class="notice"><strong>生效公告：</strong>不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置</div>
+<div class="meta"><span>生效日期：<span id="mDate">26年11月20日</span></span><span>適用地區：全地圖</span><span>著作人：<span id="mAuthor">鯊</span></span></div>
+<div class="notice"><strong>生效公告：</strong><span id="mNotice">不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置</span></div>
 <div class="info">
-<div><small>主責土地官</small><strong>暫無，接受自薦（目前由盟主代理）</strong></div>
-<div><small>代理土地官</small><strong>暫無，接受自薦</strong></div>
+<div><small>主責土地官</small><strong id="mChief">暫無，接受自薦（目前由盟主代理）</strong></div>
+<div><small>代理土地官</small><strong id="mDeputy">暫無，接受自薦</strong></div>
 <div><small>章節</small><strong>9 章・12 條</strong></div>
 <div><small>附則</small><strong>2 項</strong></div>
 </div>
@@ -76,9 +76,7 @@ footer{text-align:center;color:#78716c;margin-top:28px;font-size:13px}
 <div id="content"></div>
 <div class="empty" id="empty"><h2>找不到符合的條例</h2><p id="emptyText"></p><p>請嘗試更換關鍵字，或點擊下方按鈕顯示全部法規。</p><button class="orange" onclick="setQuery('')">顯示全部條例</button></div>
 
-<div class="appendix" id="appendix-section"><h2>⚖ 附則</h2><ol>
-<li>本法令解釋權歸［管理層］所有。</li>
-<li>官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。</li></ol></div>
+<div class="appendix" id="appendix-section"><h2>附則</h2><ol id="mAppendix"></ol></div>
 <footer>同盟土法 V3・同盟法規即時查閱系統</footer>
 </main>
 
@@ -110,12 +108,20 @@ const DEFAULT_DATA=[
 {n:11,title:"執法程序",core:["罰款繳納規範：所有罰款須於裁定公告後「24 小時內」繳清至同盟倉庫。本法已明定金額之罰則一律照章執行，不得私自減免；僅於「本法未明定金額」或「情節特別重大須加重處罰」時，由盟主、副盟、土地官三人","覆議（上訴）機制：對土地官之初審處分不服者，可於「24 小時內」檢附新證據向「盟主／副盟」提出覆議（原裁定之土地官不得參與覆議表決），覆議結果為最終裁定，不得再行上訴。"],penalty:["逾期未繳罰款者：直接處以下野 48 小時（不保護領地）並加倍罰款；拒不執行者永久踢除。"]},
 {n:12,title:"特殊豁免",core:["以下情況免責：遊戲系統 BUG 導致異常佔地。"],penalty:[]}]}
 ];
-let DATA=JSON.parse(localStorage.getItem("tuFaData")||"null")||structuredClone(DEFAULT_DATA);
+const DEFAULT_META={date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"]};
+let META=structuredClone(DEFAULT_META);
+let DATA=structuredClone(DEFAULT_DATA);
+let adminPassword="";
 const chips=["全部","保地","飛地","銅地","攻城","工程車","遷城","勢力值","罰則","上訴"];
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function hl(s,q){s=esc(s);if(!q)return s;return s.split(esc(q)).join("<mark>"+esc(q)+"</mark>")}
-function render(){
+function renderMeta(){
+ $("mDate").textContent=META.date;$("mAuthor").textContent=META.author;
+ $("mNotice").textContent=META.notice;$("mChief").textContent=META.chief;$("mDeputy").textContent=META.deputy;
+ $("mAppendix").innerHTML=META.appendix.map(x=>`<li>${esc(x)}</li>`).join("");
+}
+function render(){renderMeta();
  const q=$("q").value.trim();let total=0,html="";
  DATA.forEach((ch,i)=>{
   const arts=ch.articles.filter(a=>!q||JSON.stringify([ch.chapter,ch.title,"第"+a.n+"條",a]).includes(q));
@@ -145,13 +151,13 @@ $("topBtn").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 $("q").addEventListener("input",render);
 $("clearBtn").onclick=()=>setQuery("");$("bannerClear").onclick=()=>setQuery("");
 function plainText(){
- let t="同盟土法 V3\n生效日期：26年11月20日\n生效公告：不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置\n";
+ let t=`同盟土法 V3\n生效日期：${META.date}\n生效公告：${META.notice}\n主責土地官：${META.chief}\n代理土地官：${META.deputy}\n著作人：${META.author}\n`;
  DATA.forEach(ch=>{t+=`\n${ch.chapter} ${ch.title}\n`;ch.articles.forEach(a=>{t+=`\n第${a.n}條 ${a.title}\n`;a.core.forEach((x,i)=>t+=`${i+1}. ${x}\n`);a.penalty.forEach(x=>t+=`• ${x}\n`)})});
- return t+"\n附則\n1. 本法令解釋權歸［管理層］所有。\n2. 官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。";
+ return t+"\n附則\n"+META.appendix.map((x,i)=>`${i+1}. ${x}`).join("\n");
 }
 function toast(msg){$("toast").textContent="✓ "+msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
 $("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(plainText());toast("已複製完整文字版法規，可直接貼上至群組！")};
-// Admin edits are stored only in this browser. For shared live editing, connect a backend with server-side auth.
+// Admin edits are saved to the server (Vercel Blob via /api/data) and visible to everyone.
 const ADMIN_HASH="2dbf04f348e557bd67f6509a697e5b1e4d1cc4b98016f319331649e582a697f2";
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function closeModal(){$("modal").classList.remove("open")}
@@ -161,20 +167,41 @@ $("adminBtn").onclick=()=>{
  const submit=async()=>{
   const v=$("pw").value;if(!v)return alert("請輸入密碼");
   if(await hash(v)!==ADMIN_HASH)return alert("密碼錯誤");
-  editMode();
+  adminPassword=v;editMode();
  };
  $("pwOk").onclick=submit;
  $("pw").onkeydown=e=>{if(e.key==="Enter")submit()};
 };
 function editMode(){
- $("dialog").innerHTML=`<h2>法規編輯模式（本機）</h2><p>每行一項。儲存後只會在此瀏覽器生效；要全盟同步，請把修改提交到 GitHub 後由 Vercel 重新部署。</p>`+
+ $("dialog").innerHTML=`<h2>管理員編輯</h2><p>儲存後即時同步，全盟打開本連結都會看到最新版本。每行一項。</p>
+ <label>生效日期<input id="eDate" value="${esc(META.date)}"></label>
+ <label>生效公告<textarea id="eNotice">${esc(META.notice)}</textarea></label>
+ <label>主責土地官<input id="eChief" value="${esc(META.chief)}"></label>
+ <label>代理土地官<input id="eDeputy" value="${esc(META.deputy)}"></label>
+ <label>著作人<input id="eAuthor" value="${esc(META.author)}"></label>
+ <label>附則（每行一項）<textarea id="eAppendix">${esc(META.appendix.join("\n"))}</textarea></label>`+
  DATA.flatMap((ch,ci)=>ch.articles.map((a,ai)=>`<h3>第${a.n}條 ${esc(a.title)}</h3><label>核心規則<textarea data-c="${ci}" data-a="${ai}" data-k="core">${esc(a.core.join("\n"))}</textarea></label><label>違規罰則／注意事項<textarea data-c="${ci}" data-a="${ai}" data-k="penalty">${esc(a.penalty.join("\n"))}</textarea></label>`)).join("")+
  `<div class="actions"><button id="resetBtn">回復預設</button><button onclick="closeModal()">取消</button><button class="orange" id="saveBtn">儲存</button></div>`;
- $("saveBtn").onclick=()=>{document.querySelectorAll("textarea").forEach(t=>{DATA[t.dataset.c].articles[t.dataset.a][t.dataset.k]=t.value.split("\n").map(x=>x.trim()).filter(Boolean)});localStorage.setItem("tuFaData",JSON.stringify(DATA));render();closeModal();toast("已儲存（本機）")};
- $("resetBtn").onclick=()=>{localStorage.removeItem("tuFaData");DATA=structuredClone(DEFAULT_DATA);render();closeModal();toast("已回復預設")};
+ const collect=()=>{
+  META={date:$("eDate").value.trim(),notice:$("eNotice").value.trim(),chief:$("eChief").value.trim(),deputy:$("eDeputy").value.trim(),author:$("eAuthor").value.trim(),appendix:$("eAppendix").value.split("\n").map(x=>x.trim()).filter(Boolean)};
+  document.querySelectorAll("textarea[data-c]").forEach(t=>{DATA[t.dataset.c].articles[t.dataset.a][t.dataset.k]=t.value.split("\n").map(x=>x.trim()).filter(Boolean)});
+ };
+ const saveShared=async()=>{
+  const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:adminPassword,data:{meta:META,chapters:DATA}})});
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"儲存失敗");
+ };
+ $("saveBtn").onclick=async()=>{collect();$("saveBtn").disabled=true;$("saveBtn").textContent="同步中…";
+  try{await saveShared();render();closeModal();toast("已同步，全盟可見最新版本")}
+  catch(e){alert(e.message);$("saveBtn").disabled=false;$("saveBtn").textContent="儲存"}};
+ $("resetBtn").onclick=async()=>{if(!confirm("確定回復預設內容？全盟都會看到回復後的版本。"))return;
+  META=structuredClone(DEFAULT_META);DATA=structuredClone(DEFAULT_DATA);
+  try{await saveShared();render();closeModal();toast("已回復預設並同步")}catch(e){alert(e.message)}};
 }
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 render();
+fetch("/api/data").then(r=>r.json()).then(j=>{
+ if(j&&j.data&&j.data.meta&&Array.isArray(j.data.chapters)){META=j.data.meta;DATA=j.data.chapters;render()}
+}).catch(()=>{});
 </script>
 </body>
 </html>
