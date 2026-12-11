@@ -6,61 +6,75 @@
 <title>同盟土法 V3</title>
 <meta name="description" content="同盟土法 V3・同盟法規即時查閱系統">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f7f4;color:#1e293b;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
-.wrap{max-width:1150px;margin:auto;padding:28px 20px 48px}
-.card{background:#fff;border:1px solid #e7e2d9;border-radius:24px;box-shadow:0 10px 30px rgba(30,41,59,.07)}
-header{overflow:hidden}.bar{height:6px;background:linear-gradient(90deg,#f59e0b,#ea580c,#dc2626)}
-.head{padding:28px}.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700}
-.date{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}.sync{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}
-.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}h1{font-size:42px;margin:14px 0 8px;letter-spacing:.02em}
-.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 16px;font-weight:700}
-.btn{background:#fff;border:1px solid #cbd5e1;color:#1e293b}.dark{background:#0f172a;color:#fff;border:1px solid #0f172a}.orange{background:#ea580c;color:#fff;border:1px solid #ea580c}
-.notice{margin-top:18px;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:16px 18px}
-.info{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.info div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
-.info small{color:#64748b;font-weight:700}.info strong{display:block;margin-top:4px}
-.toolbar{position:sticky;top:0;z-index:10;margin:22px -20px 8px;padding:14px 20px;background:rgba(248,247,244,.92);backdrop-filter:blur(10px)}
-.search{position:relative}.search input{width:100%;padding:15px 46px 15px 18px;border:1px solid #e2e8f0;border-radius:16px;background:#f1f5f9;font:inherit}
-.clear{position:absolute;right:8px;top:7px;border:0;background:transparent;font-size:20px;padding:4px 10px;display:none}
-.row{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
-.chip,.nav{white-space:nowrap;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #e2e8f0;color:#334155;text-decoration:none;font-weight:700;font-size:14px}
-.chip.active{background:#c2410c;color:#fff;border-color:#c2410c}.nav:first-child{background:#334155;color:#fff}
-.banner{display:none;margin:14px 0;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 16px;justify-content:space-between;gap:12px;align-items:center}
-section{scroll-margin-top:190px;margin-top:30px}.chhead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e7e2d9;padding-bottom:10px}
-h2{margin:0;font-size:26px}h2 span{color:#ea580c;margin-right:10px}.count{background:#fff7ed;color:#9a3412;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
-article{padding:24px;margin-top:16px}.badge{display:inline-block;background:#ffedd5;color:#9a3412;border-radius:999px;padding:3px 12px;font-weight:900}
-article h3{display:inline-block;margin:0 0 0 10px;font-size:22px}.label{font-weight:900;margin:18px 0 6px}.label.red{color:#be123c}
-ol,ul{margin:6px 0;padding-left:24px}li{margin:6px 0}.penalty{background:#fff1f2;border:1px solid #ffe4e6;border-radius:16px;padding:10px 18px}
-mark{background:#fde68a;padding:0 2px;border-radius:3px}.appendix{background:#0f172a;color:#fff;border-radius:24px;padding:28px;margin-top:34px}
-footer{text-align:center;color:#64748b;margin-top:28px;font-size:14px}.empty{text-align:center;padding:56px 20px;display:none}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:#111827;color:#fff;padding:12px 20px;border-radius:999px;transition:.3s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf9;color:#1c1917;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:860px;margin:auto;padding:36px 20px 64px}
+header{padding-bottom:24px;border-bottom:3px solid #1c1917}
+.eyebrow{color:#c2410c;font-weight:800;letter-spacing:.12em;font-size:13px}
+h1{font-size:40px;line-height:1.2;margin:6px 0 10px}
+.meta{color:#57534e;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+.notice{margin-top:18px;background:#fff7ed;border-left:4px solid #ea580c;padding:12px 16px;border-radius:0 12px 12px 0}
+.info{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border:1px solid #e7e5e4;border-radius:14px;overflow:hidden;background:#fff}
+.info div{padding:12px 14px;border-right:1px solid #e7e5e4}.info div:last-child{border-right:0}
+.info small{color:#78716c;font-size:12px;font-weight:700;display:block}.info strong{font-size:14px;line-height:1.45;display:block;margin-top:2px}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}button,select{font:inherit;cursor:pointer}
+button{border-radius:999px;padding:9px 18px;font-weight:700;border:1px solid #d6d3d1;background:#fff;color:#1c1917}
+button:active{transform:scale(.98)}.dark{background:#1c1917;color:#fff;border-color:#1c1917}.orange{background:#ea580c;color:#fff;border-color:#ea580c}
+.toolbar{position:sticky;top:0;z-index:10;margin:0 -20px;padding:14px 20px 10px;background:rgba(250,250,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e7e5e4}
+.search{position:relative}.search input{width:100%;padding:13px 44px 13px 16px;border:1.5px solid #d6d3d1;border-radius:999px;background:#fff;font:inherit;outline:none}
+.search input:focus{border-color:#ea580c;box-shadow:0 0 0 3px #ffedd5}
+.clear{position:absolute;right:6px;top:5px;border:0;background:transparent;font-size:20px;padding:4px 12px;display:none}
+.tools{display:flex;gap:10px;align-items:center;margin-top:10px}
+.row{display:flex;gap:6px;overflow-x:auto;flex:1;padding-bottom:2px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:5px 13px;font-size:14px}.chip.active{background:#c2410c;color:#fff;border-color:#c2410c}
+select{padding:7px 10px;border:1px solid #d6d3d1;border-radius:999px;background:#fff;font-weight:700;font-size:14px;max-width:46%}
+.banner{display:none;margin:16px 0;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;justify-content:space-between;gap:12px;align-items:center;font-size:14px}
+section{scroll-margin-top:150px;margin-top:36px}
+.chhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2{margin:0;font-size:23px}h2 span{color:#c2410c;margin-right:8px;font-size:15px;letter-spacing:.08em}
+.count{color:#78716c;font-size:13px;white-space:nowrap}
+article{background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:20px 22px;margin-top:12px}
+.badge{display:inline-block;background:#1c1917;color:#fff;border-radius:6px;padding:1px 9px;font-weight:800;font-size:13px;vertical-align:2px}
+article h3{display:inline-block;margin:0 0 0 8px;font-size:19px}
+.label{font-weight:800;margin:16px 0 4px;font-size:14px;color:#44403c}.label.red{color:#be123c}
+ol,ul{margin:4px 0;padding-left:22px}li{margin:5px 0}
+.penalty{background:#fff1f2;border-left:4px solid #fda4af;border-radius:0 12px 12px 0;padding:8px 16px 8px 8px}
+mark{background:#fde68a;padding:0 2px;border-radius:3px}
+.appendix{background:#1c1917;color:#fff;border-radius:16px;padding:24px;margin-top:40px;scroll-margin-top:150px}
+footer{text-align:center;color:#78716c;margin-top:28px;font-size:13px}
+.empty{text-align:center;padding:48px 20px;display:none;background:#fff;border:1px solid #e7e5e4;border-radius:16px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:#1c1917;color:#fff;padding:11px 20px;border-radius:999px;transition:.3s;z-index:50;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
-.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:40;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}.dialog{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:28px}
-.dialog input,.dialog textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;margin:8px 0}
-.dialog textarea{min-height:90px}.dialog .actions{justify-content:flex-end}
-@media(max-width:760px){.info{grid-template-columns:1fr}h1{font-size:34px}.head{padding:22px}section{scroll-margin-top:205px}}
+.modal{display:none;position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:40;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}.dialog{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:26px}
+.dialog input,.dialog textarea{width:100%;padding:11px 14px;border:1px solid #d6d3d1;border-radius:10px;font:inherit;margin:8px 0}
+.dialog textarea{min-height:84px}.dialog .actions{justify-content:flex-end}
+#topBtn{position:fixed;right:18px;bottom:18px;width:44px;height:44px;padding:0;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,.18);display:none;z-index:20}
+@media(max-width:700px){.wrap{padding:24px 16px 56px}h1{font-size:32px}.info{grid-template-columns:1fr 1fr}.info div{border-bottom:1px solid #e7e5e4}.toolbar{margin:0 -16px;padding:12px 16px 8px}article{padding:18px}section{scroll-margin-top:145px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="card"><div class="bar"></div><div class="head">
-<div class="pills"><span class="pill date">📅 生效日期：26年11月20日</span><span class="pill sync"><span class="dot"></span>靜態版・本機編輯</span></div>
-<div class="top"><h1>同盟土法 V3</h1><div class="actions"><button class="btn" id="copyBtn">⧉ 一鍵複製文字版</button><button class="dark" id="adminBtn">🔒 管理員修改</button></div></div>
+<header>
+<div class="eyebrow">同盟法規・即時查閱</div>
+<h1>同盟土法 V3</h1>
+<div class="meta"><span>生效日期：26年11月20日</span><span>適用地區：全地圖</span><span>著作人：鯊</span></div>
 <div class="notice"><strong>生效公告：</strong>不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置</div>
 <div class="info">
-<div><small>🌐 適用地區</small><strong>全地圖</strong></div>
-<div><small>🛡 主責土地官</small><strong>暫無 接受自薦（目前由盟主代理）</strong></div>
-<div><small>👥 代理土地官</small><strong>暫無 接受自薦</strong></div>
-<div><small>✒ 著作人</small><strong>鯊</strong></div>
-</div></div></header>
+<div><small>主責土地官</small><strong>暫無，接受自薦（目前由盟主代理）</strong></div>
+<div><small>代理土地官</small><strong>暫無，接受自薦</strong></div>
+<div><small>章節</small><strong>9 章・12 條</strong></div>
+<div><small>附則</small><strong>2 項</strong></div>
+</div>
+<div class="actions"><button id="copyBtn">複製文字版</button><button class="dark" id="adminBtn">管理員修改</button></div>
+</header>
 
 <div class="toolbar">
-<div class="search"><input id="q" placeholder="搜尋章節、條號（如 第5條）或關鍵字（如 銅地、偷跑、下野、罰款、飛地）..."><button class="clear" id="clearBtn">×</button></div>
-<div class="row" id="chips"></div><div class="row" id="nav"></div>
+<div class="search"><input id="q" placeholder="搜尋條號或關鍵字，如：第5條、銅地、偷跑、下野"><button class="clear" id="clearBtn">×</button></div>
+<div class="tools"><div class="row" id="chips"></div><select id="nav" aria-label="跳至章節"></select></div>
 </div>
-<div class="banner" id="banner"><span id="bannerText"></span><button class="btn" id="bannerClear">清除篩選</button></div>
+<div class="banner" id="banner"><span id="bannerText"></span><button id="bannerClear">清除篩選</button></div>
 <div id="content"></div>
-<div class="card empty" id="empty"><h2>找不到符合的條例</h2><p id="emptyText"></p><p>請嘗試更換關鍵字，或點擊下方按鈕顯示全部法規。</p><button class="orange" onclick="setQuery('')">顯示全部條例</button></div>
+<div class="empty" id="empty"><h2>找不到符合的條例</h2><p id="emptyText"></p><p>請嘗試更換關鍵字，或點擊下方按鈕顯示全部法規。</p><button class="orange" onclick="setQuery('')">顯示全部條例</button></div>
 
 <div class="appendix" id="appendix-section"><h2>⚖ 附則</h2><ol>
 <li>本法令解釋權歸［管理層］所有。</li>
@@ -69,6 +83,7 @@ footer{text-align:center;color:#64748b;margin-top:28px;font-size:14px}.empty{tex
 </main>
 
 <div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
+<button id="topBtn" aria-label="回到頂部">↑</button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -107,7 +122,7 @@ function render(){
   if(!arts.length)return;total+=arts.length;
   html+=`<section id="ch-section-${i}"><div class="chhead"><h2><span>${hl(ch.chapter,q)}</span>${hl(ch.title,q)}</h2><span class="count">共 ${arts.length} 條</span></div>`;
   arts.forEach(a=>{
-   html+=`<article class="card"><span class="badge">第${a.n}條</span><h3>${hl(a.title,q)}</h3>`;
+   html+=`<article><span class="badge">第${a.n}條</span><h3>${hl(a.title,q)}</h3>`;
    if(a.core.length)html+=`<div class="label">核心規則</div><ol>${a.core.map(x=>`<li>${hl(x,q)}</li>`).join("")}</ol>`;
    if(a.penalty.length)html+=`<div class="label red">⚠ 違規罰則／注意事項</div><div class="penalty"><ul>${a.penalty.map(x=>`<li>${hl(x,q)}</li>`).join("")}</ul></div>`;
    html+="</article>";
@@ -123,7 +138,10 @@ function render(){
 }
 function setQuery(v){$("q").value=v;render()}
 $("chips").innerHTML=chips.map(c=>`<button class="chip" onclick="setQuery('${c==="全部"?"":c}')">${c}</button>`).join("");
-$("nav").innerHTML=DATA.map((ch,i)=>`<a class="nav" href="#ch-section-${i}">${ch.chapter} ${ch.title}</a>`).join("")+`<a class="nav" href="#appendix-section">附則</a>`;
+$("nav").innerHTML=`<option value="">跳至章節…</option>`+DATA.map((ch,i)=>`<option value="ch-section-${i}">${ch.chapter} ${ch.title}</option>`).join("")+`<option value="appendix-section">附則</option>`;
+$("nav").onchange=e=>{if(e.target.value)document.getElementById(e.target.value)?.scrollIntoView({behavior:"smooth"});e.target.value=""};
+addEventListener("scroll",()=>{$("topBtn").style.display=scrollY>600?"block":"none"});
+$("topBtn").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 $("q").addEventListener("input",render);
 $("clearBtn").onclick=()=>setQuery("");$("bannerClear").onclick=()=>setQuery("");
 function plainText(){
@@ -133,26 +151,25 @@ function plainText(){
 }
 function toast(msg){$("toast").textContent="✓ "+msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
 $("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(plainText());toast("已複製完整文字版法規，可直接貼上至群組！")};
-// Admin: password is set locally on first use; edits are stored only in this browser.
-// For shared live editing, connect a backend (e.g. Supabase/Firebase) with server-side auth.
+// Admin edits are stored only in this browser. For shared live editing, connect a backend with server-side auth.
+const ADMIN_HASH="2dbf04f348e557bd67f6509a697e5b1e4d1cc4b98016f319331649e582a697f2";
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function closeModal(){$("modal").classList.remove("open")}
 $("adminBtn").onclick=()=>{
- const has=localStorage.getItem("tuFaAdminHash");
- $("dialog").innerHTML=`<h2>🔒 管理員驗證</h2><p>${has?"請輸入管理員密碼以進入法規編輯模式。":"首次使用：請設定本機管理員密碼（只儲存在此瀏覽器）。"}</p><input type="password" id="pw" placeholder="請輸入密碼..."><div class="actions"><button class="btn" onclick="closeModal()">取消</button><button class="orange" id="pwOk">確認進入</button></div>`;
- $("modal").classList.add("open");
- $("pwOk").onclick=async()=>{
+ $("dialog").innerHTML=`<h2>管理員驗證</h2><p>請輸入管理員密碼以進入法規編輯模式。</p><input type="password" id="pw" placeholder="請輸入密碼" autocomplete="current-password"><div class="actions"><button onclick="closeModal()">取消</button><button class="orange" id="pwOk">確認進入</button></div>`;
+ $("modal").classList.add("open");$("pw").focus();
+ const submit=async()=>{
   const v=$("pw").value;if(!v)return alert("請輸入密碼");
-  const h=await hash(v);
-  if(!has)localStorage.setItem("tuFaAdminHash",h);
-  else if(h!==has)return alert("密碼錯誤");
+  if(await hash(v)!==ADMIN_HASH)return alert("密碼錯誤");
   editMode();
  };
+ $("pwOk").onclick=submit;
+ $("pw").onkeydown=e=>{if(e.key==="Enter")submit()};
 };
 function editMode(){
  $("dialog").innerHTML=`<h2>法規編輯模式（本機）</h2><p>每行一項。儲存後只會在此瀏覽器生效；要全盟同步，請把修改提交到 GitHub 後由 Vercel 重新部署。</p>`+
  DATA.flatMap((ch,ci)=>ch.articles.map((a,ai)=>`<h3>第${a.n}條 ${esc(a.title)}</h3><label>核心規則<textarea data-c="${ci}" data-a="${ai}" data-k="core">${esc(a.core.join("\n"))}</textarea></label><label>違規罰則／注意事項<textarea data-c="${ci}" data-a="${ai}" data-k="penalty">${esc(a.penalty.join("\n"))}</textarea></label>`)).join("")+
- `<div class="actions"><button class="btn" id="resetBtn">回復預設</button><button class="btn" onclick="closeModal()">取消</button><button class="orange" id="saveBtn">儲存</button></div>`;
+ `<div class="actions"><button id="resetBtn">回復預設</button><button onclick="closeModal()">取消</button><button class="orange" id="saveBtn">儲存</button></div>`;
  $("saveBtn").onclick=()=>{document.querySelectorAll("textarea").forEach(t=>{DATA[t.dataset.c].articles[t.dataset.a][t.dataset.k]=t.value.split("\n").map(x=>x.trim()).filter(Boolean)});localStorage.setItem("tuFaData",JSON.stringify(DATA));render();closeModal();toast("已儲存（本機）")};
  $("resetBtn").onclick=()=>{localStorage.removeItem("tuFaData");DATA=structuredClone(DEFAULT_DATA);render();closeModal();toast("已回復預設")};
 }
