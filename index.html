@@ -158,7 +158,7 @@ function plainText(){
 function toast(msg){$("toast").textContent="✓ "+msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
 $("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(plainText());toast("已複製完整文字版法規，可直接貼上至群組！")};
 // Admin edits are saved to the server (Vercel Blob via /api/data) and visible to everyone.
-const ADMIN_HASH="2dbf04f348e557bd67f6509a697e5b1e4d1cc4b98016f319331649e582a697f2";
+const ADMIN_HASH="ab249923bac84ea0c597be03af1b8179b5ba4a67af6b2e7af6d035762a19a5c9";
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function closeModal(){$("modal").classList.remove("open")}
 $("adminBtn").onclick=()=>{
