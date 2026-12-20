@@ -165,7 +165,7 @@ $("adminBtn").onclick=()=>{
  $("dialog").innerHTML=`<h2>管理員驗證</h2><p>請輸入管理員密碼以進入法規編輯模式。</p><input type="password" id="pw" placeholder="請輸入密碼" autocomplete="current-password"><div class="actions"><button onclick="closeModal()">取消</button><button class="orange" id="pwOk">確認進入</button></div>`;
  $("modal").classList.add("open");$("pw").focus();
  const submit=async()=>{
-  const v=$("pw").value;if(!v)return alert("請輸入密碼");
+  const v=$("pw").value.trim();if(!v)return alert("請輸入密碼");
   if(await hash(v)!==ADMIN_HASH)return alert("密碼錯誤");
   adminPassword=v;editMode();
  };
