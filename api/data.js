@@ -1,7 +1,7 @@
 import { put, list } from "@vercel/blob";
 import { createHash } from "node:crypto";
 
-const ADMIN_HASH = "2dbf04f348e557bd67f6509a697e5b1e4d1cc4b98016f319331649e582a697f2";
+const ADMIN_HASH = "ab249923bac84ea0c597be03af1b8179b5ba4a67af6b2e7af6d035762a19a5c9";
 const PATH = "data.json";
 
 export default async function handler(req, res) {
