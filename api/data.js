@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     }
     if (req.method === "POST") {
       const { password, data } = req.body || {};
-      const hash = createHash("sha256").update(String(password || "")).digest("hex");
+      const hash = createHash("sha256").update(String(password || "").trim()).digest("hex");
       if (hash !== ADMIN_HASH) return res.status(401).json({ error: "密碼錯誤" });
       if (!data || !Array.isArray(data.chapters) || !data.meta) {
         return res.status(400).json({ error: "資料格式錯誤" });
