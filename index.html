@@ -239,7 +239,7 @@ function normalize(){
   let n=0;
   DATA=(Array.isArray(DATA)?DATA:[]).map(ch=>({
     title:String(ch.title||"未命名章節"),
-    articles:(Array.isArray(ch.articles)?ch.articles:[]).map(a=>({
+    articles:(Array.isArray(ch.articles)?ch.articles:[]).filter(a=>!((!a.title||a.title==="未命名條例")&&!(a.core||[]).length&&!(a.penalty||[]).length)).map(a=>({
       n:++n,title:String(a.title||"未命名條例"),
       core:Array.isArray(a.core)?a.core.map(String):[],
       penalty:Array.isArray(a.penalty)?a.penalty.map(String):[]
