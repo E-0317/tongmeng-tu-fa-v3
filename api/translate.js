@@ -1,5 +1,8 @@
-// Server-side translation proxy: zh-TW -> en-GB.
-// Tries Google Translate's public endpoint, then MyMemory as fallback.
+// Server-side translation proxy: zh-TW -> en-GB, batched for speed.
+// Joins many strings into one request with a separator, falls back to
+// per-string parallel requests, then to MyMemory.
+const SEP = "\n@@@\n";
+
 async function viaGoogle(text) {
   const url =
     "https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-TW&tl=en-GB&dt=t&q=" +
@@ -21,23 +24,67 @@ async function viaMyMemory(text) {
   return j?.responseData?.translatedText || "";
 }
 
+async function translateOne(text) {
+  let out = "";
+  try { out = await viaGoogle(text); } catch {}
+  if (!out) {
+    try { out = await viaMyMemory(text); } catch {}
+  }
+  return out;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
-  const texts = Array.isArray(req.body?.texts) ? req.body.texts.slice(0, 200) : [];
+  const texts = (Array.isArray(req.body?.texts) ? req.body.texts : [])
+    .map((t) => String(t || ""))
+    .filter(Boolean)
+    .slice(0, 300);
   const out = {};
   let failed = 0;
+
+  // Batch: join strings into chunks under ~3500 chars, one request each, in parallel.
+  const chunks = [];
+  let cur = [];
+  let curLen = 0;
   for (const t of texts) {
-    const text = String(t || "");
-    if (!text) continue;
-    let translated = "";
-    try { translated = await viaGoogle(text); } catch {}
-    if (!translated) {
-      try { translated = await viaMyMemory(text); } catch {}
+    if (curLen + t.length > 3500 && cur.length) {
+      chunks.push(cur);
+      cur = [];
+      curLen = 0;
     }
-    if (translated && translated !== text) out[text] = translated;
-    else failed++;
+    cur.push(t);
+    curLen += t.length + SEP.length;
   }
+  if (cur.length) chunks.push(cur);
+
+  await Promise.all(
+    chunks.map(async (chunk) => {
+      let parts = null;
+      try {
+        const joined = await viaGoogle(chunk.join(SEP));
+        const split = joined.split(/\s*@@@\s*/);
+        if (split.length === chunk.length) parts = split;
+      } catch {}
+      if (parts) {
+        chunk.forEach((t, i) => {
+          const v = (parts[i] || "").trim();
+          if (v && v !== t) out[t] = v;
+          else failed++;
+        });
+      } else {
+        // Fallback: parallel per-string
+        await Promise.all(
+          chunk.map(async (t) => {
+            const v = await translateOne(t);
+            if (v && v !== t) out[t] = v;
+            else failed++;
+          })
+        );
+      }
+    })
+  );
+
   return res.status(200).json({ translations: out, failed });
 }
