@@ -123,7 +123,7 @@ details.chapter>summary::-webkit-details-marker{display:none}
 <div><small>章節</small><strong id="mCounts"></strong></div>
 <div><small id="mAppendixLabel">附則</small><strong id="mAppendixCount"></strong></div>
 </div>
-<div class="notice" style="background:#f0fdf4;border-left-color:#22c55e"><strong>土地問題聯絡誰：</strong><span id="mContact"></span></div>
+<div class="notice" style="background:#f0fdf4;border-left-color:#22c55e"><strong>土地問題聯絡人：</strong><span id="mContact"></span></div>
 <div class="actions">
 <div class="fontctl"><span class="fl">字體</span><span aria-hidden="true" style="font-size:13px">A</span><input type="range" id="fontRange" min="14" max="22" step="1" value="16" aria-label="字體大小"><span aria-hidden="true" style="font-size:20px;font-weight:700">A</span><span class="fv" id="fontVal">16</span></div>
 <button class="dark" id="adminBtn">管理員修改</button>
@@ -142,6 +142,12 @@ details.chapter>summary::-webkit-details-marker{display:none}
 <footer id="mFooter"></footer>
 </main>
 
+<div class="modal" id="maintModal"><div class="dialog" style="text-align:center">
+<div style="font-size:40px">🛠</div><h2 style="margin:6px 0">正在維護</h2>
+<p id="maintText" style="color:#44403c"></p>
+<p id="maintTime" style="color:#78716c;font-size:14px"></p>
+<div class="actions" style="justify-content:center"><button class="orange" id="maintOk">知道了，繼續查看</button></div>
+</div></div>
 <div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
 <button id="topBtn" aria-label="回到頂部">↑</button>
 <div class="toast" id="toast"></div>
@@ -169,7 +175,7 @@ const DEFAULT_DATA=[
 {n:10,title:"執法程序",core:["罰款繳納規範：所有罰款須於裁定公告後「24 小時內」繳清至同盟倉庫。本法已明定金額之罰則一律照章執行，不得私自減免；僅於「本法未明定金額」或「情節特別重大須加重處罰」時，由盟主、副盟、土地官三人","覆議（上訴）機制：對土地官之初審處分不服者，可於「24 小時內」檢附新證據向「盟主／副盟」提出覆議（原裁定之土地官不得參與覆議表決），覆議結果為最終裁定，不得再行上訴。"],penalty:["逾期未繳罰款者：直接處以下野 48 小時（不保護領地）並加倍罰款；拒不執行者永久踢除。"]},
 {n:11,title:"特殊豁免",core:["以下情況免責：遊戲系統 BUG 導致異常佔地。"],penalty:[]}]}
 ];
-const DEFAULT_META={title:"同盟土法 V3",subtitle:"同盟法規・即時查閱",date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",area:"全地圖",contact:"主責土地官／代理土地官",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendixTitle:"附則",appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"],updatedAt:""};
+const DEFAULT_META={title:"同盟土法 V3",subtitle:"同盟法規・即時查閱",date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",area:"全地圖",contact:"主責土地官／代理土地官",maintenanceOn:false,maintenanceText:"正在維護，目前版本僅供參考，請留意最新更新。",maintenanceTime:"",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendixTitle:"附則",appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"],updatedAt:""};
 let META=structuredClone(DEFAULT_META);
 let DATA=structuredClone(DEFAULT_DATA);
 let adminPassword="";
@@ -191,7 +197,13 @@ function normalize(){
   }));
 }
 function hl(s,q){s=esc(s);if(!q)return s;return s.split(esc(q)).join("<mark>"+esc(q)+"</mark>")}
+let maintShown=false;
 function renderMeta(){
+  if(META.maintenanceOn&&!maintShown){maintShown=true;
+    $("maintText").textContent=META.maintenanceText||"正在維護，目前版本僅供參考，請留意最新更新。";
+    $("maintTime").textContent=META.maintenanceTime?("維護時間："+META.maintenanceTime):"";
+    $("maintModal").classList.add("open");
+  }
   document.title=META.title||"同盟土法 V3";
   $("mTitle").textContent=META.title;$("mSubtitle").textContent=META.subtitle;
   $("mDate").textContent=META.date;$("mAuthor").textContent=META.author;
@@ -280,9 +292,13 @@ function renderEditor(keepScroll){
     <label>適用地區<input data-m="area" value="${esc(m.area||"全地圖")}"></label>
     <label>著作人<input data-m="author" value="${esc(m.author)}"></label>
     <label>主責土地官<input data-m="chief" value="${esc(m.chief)}"></label>
-    <label>土地問題聯絡誰<input data-m="contact" value="${esc(m.contact||"")}" placeholder="例如：土地官 色軟堂"></label>
+    <label>土地問題聯絡人<input data-m="contact" value="${esc(m.contact||"")}" placeholder="例如：土地官 色軟堂"></label>
     <label>代理土地官<input data-m="deputy" value="${esc(m.deputy)}"></label>
   </div>
+  <h3>維護模式</h3>
+  <div class="btnrow" style="margin-bottom:12px"><button type="button" id="maintToggle" class="${m.maintenanceOn?"orange":""}">維護模式：${m.maintenanceOn?"開啟中（㩒此關閉）":"關閉（㩒此開啟）"}</button></div>
+  <label>維護提示文字<textarea data-m="maintenanceText" placeholder="正在維護，目前版本僅供參考，請留意最新更新。">${esc(m.maintenanceText||"")}</textarea></label>
+  <label>維護時間<input data-m="maintenanceTime" value="${esc(m.maintenanceTime||"")}" placeholder="例如：12月31日 08:00–10:00"></label>
   <label>生效公告<textarea data-m="notice">${esc(m.notice)}</textarea></label>
   <div class="grid2"><label>附則標題<input data-m="appendixTitle" value="${esc(m.appendixTitle||"附則")}"></label></div>
   <label>附則內容（每行一項）<textarea data-m="appendix">${esc((m.appendix||[]).join("\n"))}</textarea></label>`;
@@ -324,6 +340,7 @@ function renderEditor(keepScroll){
   dlg.querySelectorAll("[data-ac]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.ac.split(":").map(Number);ED.chapters[ci].articles[ai].core=el.value.split("\n").map(x=>x.trim()).filter(Boolean)});
   dlg.querySelectorAll("[data-ap]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.ap.split(":").map(Number);ED.chapters[ci].articles[ai].penalty=el.value.split("\n").map(x=>x.trim()).filter(Boolean)});
   dlg.querySelectorAll("[data-act]").forEach(btn=>btn.onclick=()=>edAction(btn.dataset.act,+btn.dataset.ci,btn.dataset.ai===undefined?undefined:+btn.dataset.ai,btn));
+  $("maintToggle").onclick=()=>{ED.meta.maintenanceOn=!ED.meta.maintenanceOn;renderEditor(true)};
   $("saveBtn").onclick=saveEditor;
   $("resetBtn").onclick=async e=>{
     const b=e.currentTarget;
@@ -364,6 +381,7 @@ async function saveEditor(isReset){
     if(btn){btn.disabled=false;btn.textContent="儲存並同步"}
   }
 }
+$("maintOk").onclick=()=>$("maintModal").classList.remove("open");
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 render();
 fetch("/api/data").then(r=>r.json()).then(j=>{
