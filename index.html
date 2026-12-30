@@ -264,7 +264,7 @@ function renderMeta(){
     $("maintTitle").textContent=tr(L().maintTitle);$("maintOk").textContent=tr(L().maintOk);
     $("maintText").textContent=tr(META.maintenanceText||"正在維護，目前版本僅供參考，請留意最新更新。");
     $("maintTime").textContent=META.maintenanceTime?(tr(L().maintTime)+"："+tr(META.maintenanceTime)):"";
-    $("maintModal").classList.add("open");
+    $("maintModal").style.background=blocked?"#fafaf9":"";document.body.style.overflow=blocked?"hidden":"";$("maintModal").classList.add("open");
   }
   const lb=L();
   document.documentElement.lang=LANG;
