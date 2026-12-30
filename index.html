@@ -207,7 +207,7 @@ async function translateAllToEn(){
   Object.values(L()).forEach(add);
   [META.title,META.subtitle,META.date,META.area,META.author,META.notice,META.chief,META.deputy,META.contact,META.appendixTitle,META.maintenanceText,META.maintenanceTime].forEach(add);
   (META.appendix||[]).forEach(add);chips.forEach(add);
-  DATA.forEach(ch=>{add(ch.title);ch.articles.forEach(a=>{add(a.title);a.core.forEach(add);a.penalty.forEach(add)})});
+  DATA.forEach((ch,i)=>{add(chapterLabel(i));add(ch.title);ch.articles.forEach(a=>{add("第"+a.n+"條");add(a.title);a.core.forEach(add);a.penalty.forEach(add)})});
   const todo=[...texts].filter(t=>!enMap[t]);
   let failed=0;
   for(let i=0;i<todo.length;i+=40){
