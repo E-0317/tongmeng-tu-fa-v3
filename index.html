@@ -201,23 +201,26 @@ function tr(v){
   return enMap[v]||v;
 }
 const L=()=>META.labels||DEFAULT_META.labels;
-async function translateAllToEn(){
+function collectTexts(){
   const texts=new Set();
   const add=v=>{if(v&&/[\u4e00-\u9fff]/.test(v))texts.add(String(v))};
   Object.values(L()).forEach(add);
   [META.title,META.subtitle,META.date,META.area,META.author,META.notice,META.chief,META.deputy,META.contact,META.appendixTitle,META.maintenanceText,META.maintenanceTime].forEach(add);
   (META.appendix||[]).forEach(add);chips.forEach(add);
   DATA.forEach((ch,i)=>{add(chapterLabel(i));add(ch.title);ch.articles.forEach(a=>{add("第"+a.n+"條");add(a.title);a.core.forEach(add);a.penalty.forEach(add)})});
+  return texts;
+}
+async function translateAllToEn(){
+  const texts=collectTexts();
   const todo=[...texts].filter(t=>!enMap[t]);
   let failed=0;
-  for(let i=0;i<todo.length;i+=40){
-    const batch=todo.slice(i,i+40);
+  if(todo.length){
     try{
-      const r=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({texts:batch})});
+      const r=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({texts:todo})});
       if(!r.ok)throw new Error("translate failed");
       const j=await r.json();
-      batch.forEach(t=>{if(j.translations&&j.translations[t])enMap[t]=j.translations[t];else failed++});
-    }catch{failed+=batch.length}
+      todo.forEach(t=>{if(j.translations&&j.translations[t])enMap[t]=j.translations[t];else failed++});
+    }catch{failed+=todo.length}
   }
   try{localStorage.setItem("tuFaEn2",JSON.stringify(enMap))}catch{}
   return {total:todo.length,failed};
@@ -426,7 +429,10 @@ async function saveEditor(isReset){
   ED.meta.updatedAt=new Date().toISOString();
   const btn=$("saveBtn");if(btn){btn.disabled=true;btn.textContent="同步中…"}
   try{
-    const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:adminPassword,data:{meta:ED.meta,chapters:ED.chapters}})});
+    META=structuredClone(ED.meta);DATA=structuredClone(ED.chapters);normalize();
+    await translateAllToEn();
+    const en={};collectTexts().forEach(t=>{if(enMap[t])en[t]=enMap[t]});
+    const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:adminPassword,data:{meta:ED.meta,chapters:ED.chapters,en}})});
     if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"儲存失敗");
     META=structuredClone(ED.meta);DATA=structuredClone(ED.chapters);
     render();closeModal();toast(isReset?"已回復預設並同步":"已同步，全盟可見最新版本");
@@ -448,7 +454,7 @@ $("langSel").onchange=async e=>{
 render();
 if(LANG==="en-GB")translateAllToEn().then(res=>{renderChips();render();if(res&&res.failed>0)alert(L().transFail||"翻譯連接失敗，請稍後再試。")});
 fetch("/api/data").then(r=>r.json()).then(j=>{
-  if(j&&j.data&&j.data.meta&&Array.isArray(j.data.chapters)){META=j.data.meta;DATA=j.data.chapters;render();if(LANG==="en-GB")translateAllToEn().then(()=>{renderChips();render()})}
+  if(j&&j.data&&j.data.meta&&Array.isArray(j.data.chapters)){META=j.data.meta;DATA=j.data.chapters;if(j.data.en){enMap={...j.data.en,...enMap}}render();if(LANG==="en-GB")translateAllToEn().then(()=>{renderChips();render()})}
 }).catch(()=>{});
 </script>
 </body>
