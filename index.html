@@ -160,6 +160,14 @@ details.chapter>summary::-webkit-details-marker{display:none}
 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg><h2 style="margin:6px 0" id="maintTitle">正在維護</h2>
 <p id="maintText" style="color:#44403c"></p>
 <p id="maintTime" style="color:#78716c;font-size:14px"></p>
+<div id="maintPwBox" style="display:none;margin-top:16px;text-align:left">
+<p style="color:#78716c;font-size:14px;margin:0 0 8px">管理員可輸入密碼進入：</p>
+<div style="display:flex;gap:8px;align-items:stretch">
+<input type="password" id="maintPw" placeholder="管理員密碼" autocomplete="current-password" style="flex:1">
+<button type="button" id="maintPwEye" aria-label="顯示或隱藏密碼" style="padding:0 14px;color:#57534e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div class="actions" style="justify-content:center;margin-top:12px"><button class="orange" id="maintPwOk">以管理員身分進入</button></div>
+</div>
 <div class="actions" style="justify-content:center"><button class="orange" id="maintOk">確認並繼續查看</button></div>
 </div></div>
 <div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
@@ -190,7 +198,7 @@ const DEFAULT_DATA=[
 {n:10,title:"執法程序",core:["罰款繳納規範：所有罰款須於裁定公告後「24 小時內」繳清至同盟倉庫。本法已明定金額之罰則一律照章執行，不得私自減免；僅於「本法未明定金額」或「情節特別重大須加重處罰」時，由盟主、副盟、土地官三人","覆議（上訴）機制：對土地官之初審處分不服者，可於「24 小時內」檢附新證據向「盟主／副盟」提出覆議（原裁定之土地官不得參與覆議表決），覆議結果為最終裁定，不得再行上訴。"],penalty:["逾期未繳罰款者：直接處以下野 48 小時（不保護領地）並加倍罰款；拒不執行者永久踢除。"]},
 {n:11,title:"特殊豁免",core:["以下情況免責：遊戲系統 BUG 導致異常佔地。"],penalty:[]}]}
 ];
-const DEFAULT_META={title:"同盟土法 V3",subtitle:"同盟法規・即時查閱",date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",area:"全地圖",contact:"主責土地官／代理土地官",maintenanceOn:false,maintenanceText:"正在維護，目前版本僅供參考，請留意最新更新。",maintenanceTime:"",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendixTitle:"附則",changelog:[],labels:{date:"生效日期",area:"適用地區",author:"著作人",notice:"生效公告",chief:"主責土地官",deputy:"代理土地官",chapters:"章節",contact:"土地問題可聯絡",core:"核心規則",penalty:"違規罰則／注意事項",admin:"管理員修改",font:"字體",search:"搜尋條號、章節或關鍵字，如：第4條、銅地、偷跑",jump:"跳至章節",clear:"清除篩選",emptyTitle:"找不到符合的條例",emptyHint:"請更換關鍵字，或顯示全部條例。",showAll:"顯示全部條例",footer:"同盟土地法查閱網站",maintTitle:"正在維護",maintOk:"確認並繼續查看",maintTime:"維護時間",chapterUnit:"章",articleUnit:"條",itemUnit:"項",perChapter:"共",searchResult:"搜尋結果",found:"找到",related:"筆相關條例",notFound:"找不到符合",transNote:"翻譯未必準確，如有問題，請聯絡土地官查詢。",transFail:"翻譯連接失敗，請稍後再試。",translating:"翻譯中，請稍候…"},appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"],updatedAt:""};
+const DEFAULT_META={title:"同盟土法 V3",subtitle:"同盟法規・即時查閱",date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",area:"全地圖",contact:"主責土地官／代理土地官",maintenanceOn:false,maintenanceAccess:"allow",maintenanceText:"正在維護，目前版本僅供參考，請留意最新更新。",maintenanceTime:"",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendixTitle:"附則",changelog:[],labels:{date:"生效日期",area:"適用地區",author:"著作人",notice:"生效公告",chief:"主責土地官",deputy:"代理土地官",chapters:"章節",contact:"土地問題可聯絡",core:"核心規則",penalty:"違規罰則／注意事項",admin:"管理員修改",font:"字體",search:"搜尋條號、章節或關鍵字，如：第4條、銅地、偷跑",jump:"跳至章節",clear:"清除篩選",emptyTitle:"找不到符合的條例",emptyHint:"請更換關鍵字，或顯示全部條例。",showAll:"顯示全部條例",footer:"同盟土地法查閱網站",maintTitle:"正在維護",maintOk:"確認並繼續查看",maintTime:"維護時間",chapterUnit:"章",articleUnit:"條",itemUnit:"項",perChapter:"共",searchResult:"搜尋結果",found:"找到",related:"筆相關條例",notFound:"找不到符合",transNote:"翻譯未必準確，如有問題，請聯絡土地官查詢。",transFail:"翻譯連接失敗，請稍後再試。",translating:"翻譯中，請稍候…"},appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"],updatedAt:""};
 let META=structuredClone(DEFAULT_META);
 let DATA=structuredClone(DEFAULT_DATA);
 let adminPassword="";
@@ -249,7 +257,10 @@ function normalize(){
 function hl(s,q){s=esc(s);if(!q)return s;return s.split(esc(q)).join("<mark>"+esc(q)+"</mark>")}
 let maintShown=false;
 function renderMeta(){
-  if(META.maintenanceOn&&!maintShown){maintShown=true;
+  if(META.maintenanceOn&&!maintShown&&sessionStorage.getItem("tuFaAdminUnlock")!=="1"){maintShown=true;
+    const blocked=META.maintenanceAccess==="block";
+    $("maintOk").style.display=blocked?"none":"";
+    $("maintPwBox").style.display=blocked?"block":"none";
     $("maintTitle").textContent=tr(L().maintTitle);$("maintOk").textContent=tr(L().maintOk);
     $("maintText").textContent=tr(META.maintenanceText||"正在維護，目前版本僅供參考，請留意最新更新。");
     $("maintTime").textContent=META.maintenanceTime?(tr(L().maintTime)+"："+tr(META.maintenanceTime)):"";
@@ -327,7 +338,7 @@ async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEnco
 function closeModal(){$("modal").classList.remove("open");$("dialog").className="dialog"}
 $("adminBtn").onclick=()=>{
   $("dialog").className="dialog";
-  $("dialog").innerHTML=`<h2>管理員驗證</h2><p>請輸入管理員密碼，以進入編輯模式。</p><input type="password" id="pw" placeholder="請輸入密碼" autocomplete="current-password"><div class="actions"><button onclick="closeModal()">取消</button><button class="orange" id="pwOk">確認進入</button></div>`;
+  $("dialog").innerHTML=`<h2>管理員驗證</h2><p>請輸入管理員密碼，以進入編輯模式。</p><div style="display:flex;gap:8px;align-items:stretch"><input type="password" id="pw" placeholder="請輸入密碼" autocomplete="current-password" style="flex:1"><button type="button" id="pwEye" aria-label="顯示或隱藏密碼" style="padding:0 14px;color:#57534e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="actions"><button onclick="closeModal()">取消</button><button class="orange" id="pwOk">確認進入</button></div>`;
   $("modal").classList.add("open");setTimeout(()=>$("pw").focus(),50);
   const submit=async()=>{
     const v=$("pw").value.trim();if(!v)return alert("請輸入密碼");
@@ -335,6 +346,7 @@ $("adminBtn").onclick=()=>{
     adminPassword=v;editMode();
   };
   $("pwOk").onclick=submit;
+  $("pwEye").onclick=()=>{const i=$("pw");i.type=i.type==="password"?"text":"password";i.focus()};
   $("pw").onkeydown=e=>{if(e.key==="Enter")submit()};
 };
 
@@ -366,7 +378,10 @@ function renderEditor(keepScroll){
   ${[["date","生效日期標籤"],["area","適用地區標籤"],["author","著作人標籤"],["notice","生效公告標籤"],["chief","主責土地官標籤"],["deputy","代理土地官標籤"],["chapters","章節標籤"],["contact","聯絡人標籤"],["core","核心規則標籤"],["penalty","罰則標籤"],["admin","管理員按鈕"],["font","字體標籤"],["jump","章節跳轉標籤"],["clear","清除篩選按鈕"],["emptyTitle","無結果標題"],["emptyHint","無結果提示"],["showAll","顯示全部按鈕"],["footer","頁尾文字"],["maintTitle","維護彈窗標題"],["maintOk","維護彈窗按鈕"],["maintTime","維護時間標籤"],["transNote","翻譯提示文字"],["transFail","翻譯失敗提示"],["translating","翻譯中提示"]].map(([k,name])=>`<label>${name}<input data-l="${k}" value="${esc((m.labels||{})[k]||"")}"></label>`).join("")}
   </div><label>搜尋欄提示文字<input data-l="search" value="${esc((m.labels||{}).search||"")}"></label>
   <h3>維護模式</h3>
-  <div class="btnrow" style="margin-bottom:12px"><button type="button" id="maintToggle" class="${m.maintenanceOn?"orange":""}">維護模式：${m.maintenanceOn?"開啟中（點擊關閉）":"關閉（點擊開啟）"}</button></div>
+  <div class="btnrow" style="margin-bottom:12px;flex-wrap:wrap"><button type="button" id="maintToggle" class="${m.maintenanceOn?"orange":""}">維護模式：${m.maintenanceOn?"開啟中（點擊關閉）":"關閉（點擊開啟）"}</button>
+<button type="button" id="maintAllow" class="${m.maintenanceAccess!=="block"?"orange":""}">可進入查詢</button>
+<button type="button" id="maintBlock" class="${m.maintenanceAccess==="block"?"orange":""}">不可進入查詢</button></div>
+<p style="color:#78716c;font-size:13px;margin:-4px 0 12px">「不可進入查詢」時，訪客只會看到維護畫面；管理員可在維護畫面輸入密碼進入。</p>
   <label>維護提示文字<textarea data-m="maintenanceText" placeholder="正在維護，目前版本僅供參考，請留意最新更新。">${esc(m.maintenanceText||"")}</textarea></label>
   <label>維護時間<input data-m="maintenanceTime" value="${esc(m.maintenanceTime||"")}" placeholder="例如：12月31日 08:00–10:00"></label>
   <label>生效公告<textarea data-m="notice">${esc(m.notice)}</textarea></label>
@@ -413,6 +428,8 @@ function renderEditor(keepScroll){
   dlg.querySelectorAll("[data-ap]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.ap.split(":").map(Number);ED.chapters[ci].articles[ai].penalty=el.value.split("\n").map(x=>x.trim()).filter(Boolean)});
   dlg.querySelectorAll("[data-act]").forEach(btn=>btn.onclick=()=>edAction(btn.dataset.act,+btn.dataset.ci,btn.dataset.ai===undefined?undefined:+btn.dataset.ai,btn));
   $("maintToggle").onclick=()=>{ED.meta.maintenanceOn=!ED.meta.maintenanceOn;renderEditor(true)};
+  $("maintAllow").onclick=()=>{ED.meta.maintenanceAccess="allow";renderEditor(true)};
+  $("maintBlock").onclick=()=>{ED.meta.maintenanceAccess="block";renderEditor(true)};
   $("saveBtn").onclick=saveEditor;
   $("resetBtn").onclick=async e=>{
     const b=e.currentTarget;
@@ -458,6 +475,15 @@ async function saveEditor(isReset){
 }
 $("copyContact").onclick=async()=>{try{await navigator.clipboard.writeText($("mContact").textContent);toast("已複製聯絡人")}catch{}};
 $("maintOk").onclick=()=>$("maintModal").classList.remove("open");
+$("maintPwEye").onclick=()=>{const i=$("maintPw");i.type=i.type==="password"?"text":"password";i.focus()};
+const maintSubmit=async()=>{
+  const v=$("maintPw").value.trim();if(!v)return alert("請輸入密碼");
+  if(await hash(v)!==ADMIN_HASH)return alert("密碼錯誤");
+  adminPassword=v;sessionStorage.setItem("tuFaAdminUnlock","1");
+  $("maintModal").classList.remove("open");toast("已以管理員身分進入");
+};
+$("maintPwOk").onclick=maintSubmit;
+$("maintPw").onkeydown=e=>{if(e.key==="Enter")maintSubmit()};
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 $("langSel").value=LANG;
 $("langSel").onchange=async e=>{
