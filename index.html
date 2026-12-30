@@ -4,80 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>同盟土法 V3</title>
-<meta name="description" content="同盟土法 V3・同盟法規即時查閱系統">
+<meta name="description" content="同盟法規即時查閱系統">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafaf9;color:#1c1917;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
-.wrap{max-width:860px;margin:auto;padding:36px 20px 64px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fafaf9;color:#1c1917;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
+body.large{font-size:18px}
+.wrap{max-width:880px;margin:auto;padding:36px 20px 64px}
 header{padding-bottom:24px;border-bottom:3px solid #1c1917}
 .eyebrow{color:#c2410c;font-weight:800;letter-spacing:.12em;font-size:13px}
-h1{font-size:40px;line-height:1.2;margin:6px 0 10px}
-.meta{color:#57534e;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+h1{font-size:40px;line-height:1.2;margin:6px 0 10px;overflow-wrap:anywhere}
+.meta{color:#57534e;font-size:14px;display:flex;gap:8px 16px;flex-wrap:wrap}
 .notice{margin-top:18px;background:#fff7ed;border-left:4px solid #ea580c;padding:12px 16px;border-radius:0 12px 12px 0}
 .info{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border:1px solid #e7e5e4;border-radius:14px;overflow:hidden;background:#fff}
-.info div{padding:12px 14px;border-right:1px solid #e7e5e4}.info div:last-child{border-right:0}
-.info small{color:#78716c;font-size:12px;font-weight:700;display:block}.info strong{font-size:14px;line-height:1.45;display:block;margin-top:2px}
-.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}button,select{font:inherit;cursor:pointer}
-button{border-radius:999px;padding:9px 18px;font-weight:700;border:1px solid #d6d3d1;background:#fff;color:#1c1917}
-button:active{transform:scale(.98)}.dark{background:#1c1917;color:#fff;border-color:#1c1917}.orange{background:#ea580c;color:#fff;border-color:#ea580c}
-.toolbar{position:sticky;top:0;z-index:10;margin:0 -20px;padding:14px 20px 10px;background:rgba(250,250,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e7e5e4}
-.search{position:relative}.search input{width:100%;padding:13px 44px 13px 16px;border:1.5px solid #d6d3d1;border-radius:999px;background:#fff;font:inherit;outline:none}
+.info div{padding:12px 14px;border-right:1px solid #e7e5e4;min-width:0}.info div:last-child{border-right:0}
+.info small{color:#78716c;font-size:12px;font-weight:700;display:block}
+.info strong{font-size:14px;line-height:1.45;display:block;margin-top:2px;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button,select{font:inherit;cursor:pointer}
+button{border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700;border:1px solid #d6d3d1;background:#fff;color:#1c1917}
+button:active{transform:scale(.98)}button:disabled{opacity:.55}
+.dark{background:#1c1917;color:#fff;border-color:#1c1917}
+.orange{background:#ea580c;color:#fff;border-color:#ea580c}
+.danger{color:#be123c;border-color:#fecdd3;background:#fff1f2}
+.small{min-height:38px;padding:6px 13px;font-size:14px}
+.toolbar{position:sticky;top:0;z-index:10;margin:0 -20px;padding:14px 20px 10px;background:rgba(250,250,249,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e7e5e4}
+.search{position:relative}
+.search input{width:100%;min-height:48px;padding:13px 48px 13px 16px;border:1.5px solid #d6d3d1;border-radius:999px;background:#fff;font:inherit;outline:none}
 .search input:focus{border-color:#ea580c;box-shadow:0 0 0 3px #ffedd5}
-.clear{position:absolute;right:6px;top:5px;border:0;background:transparent;font-size:20px;padding:4px 12px;display:none}
+.clear{position:absolute;right:4px;top:3px;border:0;background:transparent;font-size:22px;padding:6px 14px;min-height:42px;display:none}
 .tools{display:flex;gap:10px;align-items:center;margin-top:10px}
-.row{display:flex;gap:6px;overflow-x:auto;flex:1;padding-bottom:2px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;padding:5px 13px;font-size:14px}.chip.active{background:#c2410c;color:#fff;border-color:#c2410c}
-select{padding:7px 10px;border:1px solid #d6d3d1;border-radius:999px;background:#fff;font-weight:700;font-size:14px;max-width:46%}
+.row{display:flex;gap:6px;overflow-x:auto;flex:1;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.row::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:6px 14px;min-height:40px;font-size:14px}
+.chip.active{background:#c2410c;color:#fff;border-color:#c2410c}
+select{padding:8px 10px;min-height:40px;border:1px solid #d6d3d1;border-radius:999px;background:#fff;font-weight:700;font-size:14px;max-width:46%}
 .banner{display:none;margin:16px 0;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;justify-content:space-between;gap:12px;align-items:center;font-size:14px}
-section{scroll-margin-top:150px;margin-top:36px}
+section{scroll-margin-top:155px;margin-top:36px}
 .chhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-h2{margin:0;font-size:23px}h2 span{color:#c2410c;margin-right:8px;font-size:15px;letter-spacing:.08em}
+h2{margin:0;font-size:23px;overflow-wrap:anywhere}
+h2 span{color:#c2410c;margin-right:8px;font-size:15px;letter-spacing:.08em;white-space:nowrap}
 .count{color:#78716c;font-size:13px;white-space:nowrap}
 article{background:#fff;border:1px solid #e7e5e4;border-radius:16px;padding:20px 22px;margin-top:12px}
-.badge{display:inline-block;background:#1c1917;color:#fff;border-radius:6px;padding:1px 9px;font-weight:800;font-size:13px;vertical-align:2px}
-article h3{display:inline-block;margin:0 0 0 8px;font-size:19px}
-.label{font-weight:800;margin:16px 0 4px;font-size:14px;color:#44403c}.label.red{color:#be123c}
-ol,ul{margin:4px 0;padding-left:22px}li{margin:5px 0}
+.badge{display:inline-block;background:#1c1917;color:#fff;border-radius:6px;padding:1px 9px;font-weight:800;font-size:13px;vertical-align:2px;white-space:nowrap}
+article h3{display:inline;margin:0 0 0 8px;font-size:19px;overflow-wrap:anywhere}
+.label{font-weight:800;margin:16px 0 4px;font-size:14px;color:#44403c}
+.label.red{color:#be123c}
+ol,ul{margin:4px 0;padding-left:22px}li{margin:5px 0;overflow-wrap:anywhere}
 .penalty{background:#fff1f2;border-left:4px solid #fda4af;border-radius:0 12px 12px 0;padding:8px 16px 8px 8px}
 mark{background:#fde68a;padding:0 2px;border-radius:3px}
-.appendix{background:#1c1917;color:#fff;border-radius:16px;padding:24px;margin-top:40px;scroll-margin-top:150px}
+.appendix{background:#1c1917;color:#fff;border-radius:16px;padding:24px;margin-top:40px;scroll-margin-top:155px}
 footer{text-align:center;color:#78716c;margin-top:28px;font-size:13px}
 .empty{text-align:center;padding:48px 20px;display:none;background:#fff;border:1px solid #e7e5e4;border-radius:16px;margin-top:16px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:#1c1917;color:#fff;padding:11px 20px;border-radius:999px;transition:.3s;z-index:50;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);background:#1c1917;color:#fff;padding:11px 20px;border-radius:999px;transition:.3s;z-index:60;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
-.modal{display:none;position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:40;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}.dialog{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:26px}
-.dialog input,.dialog textarea{width:100%;padding:11px 14px;border:1px solid #d6d3d1;border-radius:10px;font:inherit;margin:8px 0}
-.dialog textarea{min-height:84px}.dialog .actions{justify-content:flex-end}
-#topBtn{position:fixed;right:18px;bottom:18px;width:44px;height:44px;padding:0;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,.18);display:none;z-index:20}
-@media(max-width:700px){.wrap{padding:24px 16px 56px}h1{font-size:32px}.info{grid-template-columns:1fr 1fr}.info div{border-bottom:1px solid #e7e5e4}.toolbar{margin:0 -16px;padding:12px 16px 8px}article{padding:18px}section{scroll-margin-top:145px}}
+.modal{display:none;position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:50;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.dialog{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:90dvh;overflow:auto;padding:26px}
+.dialog.wide{max-width:920px;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.dialog input,.dialog textarea,.dialog select{width:100%;padding:11px 14px;border:1px solid #d6d3d1;border-radius:10px;font:inherit;margin:6px 0 12px;background:#fff}
+.dialog textarea{min-height:76px;resize:vertical}
+.dialog label{font-weight:700;font-size:14px;display:block}
+.dialog .actions{justify-content:flex-end}
+.ed-head{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e5e4;padding:18px 22px 12px;z-index:2}
+.ed-head h2{font-size:22px}.ed-head p{margin:4px 0 0;color:#57534e;font-size:14px}
+.ed-body{overflow:auto;padding:18px 22px;-webkit-overflow-scrolling:touch}
+.ed-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid #e7e5e4;padding:12px 22px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.ed-foot .right{display:flex;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+details.chapter{border:1px solid #e7e5e4;border-radius:14px;margin:14px 0;background:#fff}
+details.chapter>summary{cursor:pointer;font-weight:900;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.chapter>summary::-webkit-details-marker{display:none}
+.ch-body{padding:0 16px 16px;border-top:1px solid #f5f5f4}
+.art{border:1px solid #e7e5e4;border-radius:12px;padding:14px;margin:12px 0;background:#fafaf9}
+.art-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap}
+.hint{color:#78716c;font-size:13px}
+#topBtn{position:fixed;right:18px;bottom:18px;width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,.18);display:none;z-index:20}
+@media(min-width:701px) and (max-width:1024px){
+ .wrap{max-width:820px;padding:32px 28px 60px}
+ .toolbar{margin:0 -28px;padding:14px 28px 10px}
+ .info{grid-template-columns:repeat(2,1fr)}
+ .info div{border-bottom:1px solid #e7e5e4}
+}
+@media(min-width:1025px){.wrap{max-width:960px}}
+@media(max-width:700px){
+ .wrap{padding:24px 16px 56px}h1{font-size:32px}
+ .info{grid-template-columns:1fr 1fr}.info div{border-bottom:1px solid #e7e5e4}
+ .toolbar{margin:0 -16px;padding:12px 16px 8px}
+ article{padding:18px}section{scroll-margin-top:150px}
+ .actions button{flex:1}
+ .modal{padding:0;align-items:stretch}
+ .dialog{border-radius:0;max-height:100dvh;height:100dvh}
+ .dialog.wide{max-width:none}
+ .grid2{grid-template-columns:1fr}
+ .ed-body{padding:14px}.ed-head,.ed-foot{padding-left:14px;padding-right:14px}
+ .ed-foot button{flex:1}
+ select{max-width:42%}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header>
-<div class="eyebrow">同盟法規・即時查閱</div>
-<h1>同盟土法 V3</h1>
-<div class="meta"><span>生效日期：<span id="mDate">26年11月20日</span></span><span>適用地區：全地圖</span><span>著作人：<span id="mAuthor">鯊</span></span></div>
-<div class="notice"><strong>生效公告：</strong><span id="mNotice">不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置</span></div>
+<div class="eyebrow" id="mSubtitle">同盟法規・即時查閱</div>
+<h1 id="mTitle">同盟土法 V3</h1>
+<div class="meta"><span>生效日期：<span id="mDate"></span></span><span>適用地區：全地圖</span><span>著作人：<span id="mAuthor"></span></span><span id="mUpdated"></span></div>
+<div class="notice"><strong>生效公告：</strong><span id="mNotice"></span></div>
 <div class="info">
-<div><small>主責土地官</small><strong id="mChief">暫無，接受自薦（目前由盟主代理）</strong></div>
-<div><small>代理土地官</small><strong id="mDeputy">暫無，接受自薦</strong></div>
-<div><small>章節</small><strong>9 章・11 條</strong></div>
-<div><small>附則</small><strong>2 項</strong></div>
+<div><small>主責土地官</small><strong id="mChief"></strong></div>
+<div><small>代理土地官</small><strong id="mDeputy"></strong></div>
+<div><small>章節</small><strong id="mCounts"></strong></div>
+<div><small id="mAppendixLabel">附則</small><strong id="mAppendixCount"></strong></div>
 </div>
-<div class="actions"><button id="copyBtn">複製文字版</button><button class="dark" id="adminBtn">管理員修改</button></div>
+<div class="actions">
+<button id="copyBtn">複製文字版</button>
+<button id="fontBtn" aria-label="切換字體大小">字體：標準</button>
+<button class="dark" id="adminBtn">管理員修改</button>
+</div>
 </header>
 
 <div class="toolbar">
-<div class="search"><input id="q" placeholder="搜尋條號或關鍵字，如：第4條、銅地、偷跑、下野"><button class="clear" id="clearBtn">×</button></div>
+<div class="search"><input id="q" type="search" enterkeyhint="search" placeholder="搜尋條號、章節或關鍵字，如：第4條、銅地、偷跑"><button class="clear" id="clearBtn" aria-label="清除搜尋">×</button></div>
 <div class="tools"><div class="row" id="chips"></div><select id="nav" aria-label="跳至章節"></select></div>
 </div>
-<div class="banner" id="banner"><span id="bannerText"></span><button id="bannerClear">清除篩選</button></div>
+<div class="banner" id="banner"><span id="bannerText"></span><button class="small" id="bannerClear">清除篩選</button></div>
 <div id="content"></div>
-<div class="empty" id="empty"><h2>找不到符合的條例</h2><p id="emptyText"></p><p>請嘗試更換關鍵字，或點擊下方按鈕顯示全部法規。</p><button class="orange" onclick="setQuery('')">顯示全部條例</button></div>
+<div class="empty" id="empty"><h2>找不到符合的條例</h2><p id="emptyText"></p><p>請嘗試更換關鍵字，或顯示全部法規。</p><button class="orange" onclick="setQuery('')">顯示全部條例</button></div>
 
-<div class="appendix" id="appendix-section"><h2>附則</h2><ol id="mAppendix"></ol></div>
-<footer>同盟土法 V3・同盟法規即時查閱系統</footer>
+<div class="appendix" id="appendix-section"><h2 id="mAppendixTitle">附則</h2><ol id="mAppendix"></ol></div>
+<footer id="mFooter"></footer>
 </main>
 
 <div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
@@ -107,99 +162,215 @@ const DEFAULT_DATA=[
 {n:10,title:"執法程序",core:["罰款繳納規範：所有罰款須於裁定公告後「24 小時內」繳清至同盟倉庫。本法已明定金額之罰則一律照章執行，不得私自減免；僅於「本法未明定金額」或「情節特別重大須加重處罰」時，由盟主、副盟、土地官三人","覆議（上訴）機制：對土地官之初審處分不服者，可於「24 小時內」檢附新證據向「盟主／副盟」提出覆議（原裁定之土地官不得參與覆議表決），覆議結果為最終裁定，不得再行上訴。"],penalty:["逾期未繳罰款者：直接處以下野 48 小時（不保護領地）並加倍罰款；拒不執行者永久踢除。"]},
 {n:11,title:"特殊豁免",core:["以下情況免責：遊戲系統 BUG 導致異常佔地。"],penalty:[]}]}
 ];
-const DEFAULT_META={date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"]};
+const DEFAULT_META={title:"同盟土法 V3",subtitle:"同盟法規・即時查閱",date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendixTitle:"附則",appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"],updatedAt:""};
 let META=structuredClone(DEFAULT_META);
 let DATA=structuredClone(DEFAULT_DATA);
 let adminPassword="";
 const chips=["全部","保地","飛地","銅地","攻城","工程車","遷城","勢力值","罰則","上訴"];
 const $=id=>document.getElementById(id);
-const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CN=["零","一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十"];
+const chapterLabel=i=>"第"+(CN[i+1]||(i+1))+"章";
+function normalize(){
+  META={...structuredClone(DEFAULT_META),...META};
+  let n=0;
+  DATA=(Array.isArray(DATA)?DATA:[]).map(ch=>({
+    title:String(ch.title||"未命名章節"),
+    articles:(Array.isArray(ch.articles)?ch.articles:[]).map(a=>({
+      n:++n,title:String(a.title||"未命名條例"),
+      core:Array.isArray(a.core)?a.core.map(String):[],
+      penalty:Array.isArray(a.penalty)?a.penalty.map(String):[]
+    }))
+  }));
+}
 function hl(s,q){s=esc(s);if(!q)return s;return s.split(esc(q)).join("<mark>"+esc(q)+"</mark>")}
 function renderMeta(){
- $("mDate").textContent=META.date;$("mAuthor").textContent=META.author;
- $("mNotice").textContent=META.notice;$("mChief").textContent=META.chief;$("mDeputy").textContent=META.deputy;
- $("mAppendix").innerHTML=META.appendix.map(x=>`<li>${esc(x)}</li>`).join("");
+  document.title=META.title||"同盟土法 V3";
+  $("mTitle").textContent=META.title;$("mSubtitle").textContent=META.subtitle;
+  $("mDate").textContent=META.date;$("mAuthor").textContent=META.author;
+  $("mNotice").textContent=META.notice;$("mChief").textContent=META.chief;$("mDeputy").textContent=META.deputy;
+  const total=DATA.reduce((s,c)=>s+c.articles.length,0);
+  $("mCounts").textContent=DATA.length+" 章・"+total+" 條";
+  $("mAppendixLabel").textContent=META.appendixTitle||"附則";
+  $("mAppendixTitle").textContent=META.appendixTitle||"附則";
+  $("mAppendixCount").textContent=(META.appendix||[]).length+" 項";
+  $("mAppendix").innerHTML=(META.appendix||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("mUpdated").textContent=META.updatedAt?("最後更新："+new Date(META.updatedAt).toLocaleString("zh-HK",{dateStyle:"medium",timeStyle:"short"})):"";
+  $("mFooter").textContent=(META.title||"")+"・同盟法規即時查閱系統";
+  $("nav").innerHTML=`<option value="">跳至章節…</option>`+DATA.map((ch,i)=>`<option value="ch-section-${i}">${chapterLabel(i)} ${esc(ch.title)}</option>`).join("")+`<option value="appendix-section">${esc(META.appendixTitle||"附則")}</option>`;
 }
-function render(){renderMeta();
- const q=$("q").value.trim();let total=0,html="";
- DATA.forEach((ch,i)=>{
-  const arts=ch.articles.filter(a=>!q||JSON.stringify([ch.chapter,ch.title,"第"+a.n+"條",a]).includes(q));
-  if(!arts.length)return;total+=arts.length;
-  html+=`<section id="ch-section-${i}"><div class="chhead"><h2><span>${hl(ch.chapter,q)}</span>${hl(ch.title,q)}</h2><span class="count">共 ${arts.length} 條</span></div>`;
-  arts.forEach(a=>{
-   html+=`<article><span class="badge">第${a.n}條</span><h3>${hl(a.title,q)}</h3>`;
-   if(a.core.length)html+=`<div class="label">核心規則</div><ol>${a.core.map(x=>`<li>${hl(x,q)}</li>`).join("")}</ol>`;
-   if(a.penalty.length)html+=`<div class="label red">⚠ 違規罰則／注意事項</div><div class="penalty"><ul>${a.penalty.map(x=>`<li>${hl(x,q)}</li>`).join("")}</ul></div>`;
-   html+="</article>";
-  });html+="</section>";
- });
- $("content").innerHTML=html;
- $("banner").style.display=q?"flex":"none";
- $("bannerText").textContent=q?`搜尋「${q}」：找到 ${total} 筆相關條例`:"";
- $("empty").style.display=q&&!total?"block":"none";
- $("emptyText").textContent=q?`找不到符合「${q}」的條例`:"";
- $("clearBtn").style.display=q?"block":"none";
- document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.textContent===(q||"全部")));
+function render(){
+  normalize();renderMeta();
+  const q=$("q").value.trim();let total=0,html="";
+  DATA.forEach((ch,i)=>{
+    const label=chapterLabel(i);
+    const arts=ch.articles.filter(a=>!q||JSON.stringify([label,ch.title,"第"+a.n+"條",a]).includes(q));
+    if(!arts.length)return;total+=arts.length;
+    html+=`<section id="ch-section-${i}"><div class="chhead"><h2><span>${hl(label,q)}</span>${hl(ch.title,q)}</h2><span class="count">共 ${arts.length} 條</span></div>`;
+    arts.forEach(a=>{
+      html+=`<article><span class="badge">第${a.n}條</span><h3>${hl(a.title,q)}</h3>`;
+      if(a.core.length)html+=`<div class="label">核心規則</div><ol>${a.core.map(x=>`<li>${hl(x,q)}</li>`).join("")}</ol>`;
+      if(a.penalty.length)html+=`<div class="label red">⚠ 違規罰則／注意事項</div><div class="penalty"><ul>${a.penalty.map(x=>`<li>${hl(x,q)}</li>`).join("")}</ul></div>`;
+      html+="</article>";
+    });
+    html+="</section>";
+  });
+  $("content").innerHTML=html;
+  $("banner").style.display=q?"flex":"none";
+  $("bannerText").textContent=q?`搜尋「${q}」：找到 ${total} 筆相關條例`:"";
+  $("empty").style.display=q&&!total?"block":"none";
+  $("emptyText").textContent=q?`找不到符合「${q}」的條例`:"";
+  $("clearBtn").style.display=q?"block":"none";
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c.textContent===(q||"全部")));
 }
 function setQuery(v){$("q").value=v;render()}
 $("chips").innerHTML=chips.map(c=>`<button class="chip" onclick="setQuery('${c==="全部"?"":c}')">${c}</button>`).join("");
-$("nav").innerHTML=`<option value="">跳至章節…</option>`+DATA.map((ch,i)=>`<option value="ch-section-${i}">${ch.chapter} ${ch.title}</option>`).join("")+`<option value="appendix-section">附則</option>`;
 $("nav").onchange=e=>{if(e.target.value)document.getElementById(e.target.value)?.scrollIntoView({behavior:"smooth"});e.target.value=""};
-addEventListener("scroll",()=>{$("topBtn").style.display=scrollY>600?"block":"none"});
+addEventListener("scroll",()=>{$("topBtn").style.display=scrollY>600?"block":"none"},{passive:true});
 $("topBtn").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 $("q").addEventListener("input",render);
 $("clearBtn").onclick=()=>setQuery("");$("bannerClear").onclick=()=>setQuery("");
+$("fontBtn").onclick=()=>{
+  const large=document.body.classList.toggle("large");
+  $("fontBtn").textContent="字體："+(large?"大":"標準");
+  localStorage.setItem("tuFaFont",large?"large":"");
+};
+if(localStorage.getItem("tuFaFont")==="large"){$("fontBtn").click()}
 function plainText(){
- let t=`同盟土法 V3\n生效日期：${META.date}\n生效公告：${META.notice}\n主責土地官：${META.chief}\n代理土地官：${META.deputy}\n著作人：${META.author}\n`;
- DATA.forEach(ch=>{t+=`\n${ch.chapter} ${ch.title}\n`;ch.articles.forEach(a=>{t+=`\n第${a.n}條 ${a.title}\n`;a.core.forEach((x,i)=>t+=`${i+1}. ${x}\n`);a.penalty.forEach(x=>t+=`• ${x}\n`)})});
- return t+"\n附則\n"+META.appendix.map((x,i)=>`${i+1}. ${x}`).join("\n");
+  let t=`${META.title}\n生效日期：${META.date}\n生效公告：${META.notice}\n主責土地官：${META.chief}\n代理土地官：${META.deputy}\n著作人：${META.author}\n`;
+  DATA.forEach((ch,i)=>{t+=`\n${chapterLabel(i)} ${ch.title}\n`;ch.articles.forEach(a=>{t+=`\n第${a.n}條 ${a.title}\n`;a.core.forEach((x,j)=>t+=`${j+1}. ${x}\n`);a.penalty.forEach(x=>t+=`• ${x}\n`)})});
+  return t+`\n${META.appendixTitle||"附則"}\n`+(META.appendix||[]).map((x,i)=>`${i+1}. ${x}`).join("\n");
 }
-function toast(msg){$("toast").textContent="✓ "+msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
-$("copyBtn").onclick=async()=>{await navigator.clipboard.writeText(plainText());toast("已複製完整文字版法規，可直接貼上至群組！")};
+function toast(msg){$("toast").textContent="✓ "+msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2800)}
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(plainText());toast("已複製完整文字版法規，可直接貼上至群組！")}catch{alert("複製失敗，請再試一次")}};
+
 // Admin edits are saved to the server (Vercel Blob via /api/data) and visible to everyone.
 const ADMIN_HASH="ab249923bac84ea0c597be03af1b8179b5ba4a67af6b2e7af6d035762a19a5c9";
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-function closeModal(){$("modal").classList.remove("open")}
+function closeModal(){$("modal").classList.remove("open");$("dialog").className="dialog"}
 $("adminBtn").onclick=()=>{
- $("dialog").innerHTML=`<h2>管理員驗證</h2><p>請輸入管理員密碼以進入法規編輯模式。</p><input type="password" id="pw" placeholder="請輸入密碼" autocomplete="current-password"><div class="actions"><button onclick="closeModal()">取消</button><button class="orange" id="pwOk">確認進入</button></div>`;
- $("modal").classList.add("open");$("pw").focus();
- const submit=async()=>{
-  const v=$("pw").value.trim();if(!v)return alert("請輸入密碼");
-  if(await hash(v)!==ADMIN_HASH)return alert("密碼錯誤");
-  adminPassword=v;editMode();
- };
- $("pwOk").onclick=submit;
- $("pw").onkeydown=e=>{if(e.key==="Enter")submit()};
+  $("dialog").className="dialog";
+  $("dialog").innerHTML=`<h2>管理員驗證</h2><p>請輸入管理員密碼以進入編輯模式。</p><input type="password" id="pw" placeholder="請輸入密碼" autocomplete="current-password"><div class="actions"><button onclick="closeModal()">取消</button><button class="orange" id="pwOk">確認進入</button></div>`;
+  $("modal").classList.add("open");setTimeout(()=>$("pw").focus(),50);
+  const submit=async()=>{
+    const v=$("pw").value.trim();if(!v)return alert("請輸入密碼");
+    if(await hash(v)!==ADMIN_HASH)return alert("密碼錯誤");
+    adminPassword=v;editMode();
+  };
+  $("pwOk").onclick=submit;
+  $("pw").onkeydown=e=>{if(e.key==="Enter")submit()};
 };
+
+// ---- Editor ----
+let ED=null; // {meta, chapters} working copy
+function edRenumber(){let n=0;ED.chapters.forEach(ch=>ch.articles.forEach(a=>a.n=++n))}
 function editMode(){
- $("dialog").innerHTML=`<h2>管理員編輯</h2><p>儲存後即時同步，全盟打開本連結都會看到最新版本。每行一項。</p>
- <label>生效日期<input id="eDate" value="${esc(META.date)}"></label>
- <label>生效公告<textarea id="eNotice">${esc(META.notice)}</textarea></label>
- <label>主責土地官<input id="eChief" value="${esc(META.chief)}"></label>
- <label>代理土地官<input id="eDeputy" value="${esc(META.deputy)}"></label>
- <label>著作人<input id="eAuthor" value="${esc(META.author)}"></label>
- <label>附則（每行一項）<textarea id="eAppendix">${esc(META.appendix.join("\n"))}</textarea></label>`+
- DATA.flatMap((ch,ci)=>ch.articles.map((a,ai)=>`<h3>第${a.n}條 ${esc(a.title)}</h3><label>核心規則<textarea data-c="${ci}" data-a="${ai}" data-k="core">${esc(a.core.join("\n"))}</textarea></label><label>違規罰則／注意事項<textarea data-c="${ci}" data-a="${ai}" data-k="penalty">${esc(a.penalty.join("\n"))}</textarea></label>`)).join("")+
- `<div class="actions"><button id="resetBtn">回復預設</button><button onclick="closeModal()">取消</button><button class="orange" id="saveBtn">儲存</button></div>`;
- const collect=()=>{
-  META={date:$("eDate").value.trim(),notice:$("eNotice").value.trim(),chief:$("eChief").value.trim(),deputy:$("eDeputy").value.trim(),author:$("eAuthor").value.trim(),appendix:$("eAppendix").value.split("\n").map(x=>x.trim()).filter(Boolean)};
-  document.querySelectorAll("textarea[data-c]").forEach(t=>{DATA[t.dataset.c].articles[t.dataset.a][t.dataset.k]=t.value.split("\n").map(x=>x.trim()).filter(Boolean)});
- };
- const saveShared=async()=>{
-  const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:adminPassword,data:{meta:META,chapters:DATA}})});
-  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"儲存失敗");
- };
- $("saveBtn").onclick=async()=>{collect();$("saveBtn").disabled=true;$("saveBtn").textContent="同步中…";
-  try{await saveShared();render();closeModal();toast("已同步，全盟可見最新版本")}
-  catch(e){alert(e.message);$("saveBtn").disabled=false;$("saveBtn").textContent="儲存"}};
- $("resetBtn").onclick=async()=>{if(!confirm("確定回復預設內容？全盟都會看到回復後的版本。"))return;
-  META=structuredClone(DEFAULT_META);DATA=structuredClone(DEFAULT_DATA);
-  try{await saveShared();render();closeModal();toast("已回復預設並同步")}catch(e){alert(e.message)}};
+  normalize();
+  ED={meta:structuredClone(META),chapters:structuredClone(DATA)};
+  renderEditor();
+}
+function renderEditor(keepScroll){
+  edRenumber();
+  const dlg=$("dialog");dlg.className="dialog wide";
+  const bodyScroll=keepScroll?($("edBody")?.scrollTop||0):0;
+  const m=ED.meta;
+  let h=`<div class="ed-head"><h2>管理員編輯</h2><p>可改標題、章節和條例，亦可新增／刪除／排序。條號會自動順延，儲存後全盟即見最新版。</p></div><div class="ed-body" id="edBody">`;
+  h+=`<h3>網站標題與基本資訊</h3><div class="grid2">
+    <label>網站標題<input data-m="title" value="${esc(m.title)}" placeholder="例如：同盟土法 V3"></label>
+    <label>小標題<input data-m="subtitle" value="${esc(m.subtitle)}" placeholder="例如：同盟法規・即時查閱"></label>
+    <label>生效日期<input data-m="date" value="${esc(m.date)}"></label>
+    <label>著作人<input data-m="author" value="${esc(m.author)}"></label>
+    <label>主責土地官<input data-m="chief" value="${esc(m.chief)}"></label>
+    <label>代理土地官<input data-m="deputy" value="${esc(m.deputy)}"></label>
+  </div>
+  <label>生效公告<textarea data-m="notice">${esc(m.notice)}</textarea></label>
+  <div class="grid2"><label>附則標題<input data-m="appendixTitle" value="${esc(m.appendixTitle||"附則")}"></label></div>
+  <label>附則內容（每行一項）<textarea data-m="appendix">${esc((m.appendix||[]).join("\n"))}</textarea></label>`;
+  ED.chapters.forEach((ch,ci)=>{
+    h+=`<details class="chapter" ${ci===0?"open":""}><summary><span>${chapterLabel(ci)}・${esc(ch.title||"未命名")}（${ch.articles.length} 條）</span><span class="hint">展開編輯</span></summary><div class="ch-body">
+      <label>章節標題<input data-ch="${ci}" value="${esc(ch.title)}" placeholder="章節標題"></label>
+      <div class="btnrow">
+        <button class="small" data-act="addArt" data-ci="${ci}">＋ 新增條例</button>
+        <button class="small" data-act="upCh" data-ci="${ci}" ${ci===0?"disabled":""}>↑ 章節上移</button>
+        <button class="small" data-act="downCh" data-ci="${ci}" ${ci===ED.chapters.length-1?"disabled":""}>↓ 章節下移</button>
+        <button class="small danger" data-act="delCh" data-ci="${ci}">刪除此章</button>
+      </div>`;
+    ch.articles.forEach((a,ai)=>{
+      h+=`<div class="art"><div class="art-head"><strong>第${a.n}條</strong><span class="btnrow">
+        <button class="small" data-act="upArt" data-ci="${ci}" data-ai="${ai}" ${ai===0?"disabled":""}>↑</button>
+        <button class="small" data-act="downArt" data-ci="${ci}" data-ai="${ai}" ${ai===ch.articles.length-1?"disabled":""}>↓</button>
+        <button class="small danger" data-act="delArt" data-ci="${ci}" data-ai="${ai}">刪除</button></span></div>
+        <label>條例標題<input data-at="${ci}:${ai}" value="${esc(a.title)}" placeholder="條例標題"></label>
+        <label>核心規則（每行一項）<textarea data-ac="${ci}:${ai}">${esc(a.core.join("\n"))}</textarea></label>
+        <label>違規罰則／注意事項（每行一項，可留空）<textarea data-ap="${ci}:${ai}">${esc(a.penalty.join("\n"))}</textarea></label>
+      </div>`;
+    });
+    if(!ch.articles.length)h+=`<p class="hint">此章暫時未有條例，按「新增條例」加入。</p>`;
+    h+=`</div></details>`;
+  });
+  h+=`<div class="btnrow" style="margin:16px 0"><button class="orange" data-act="addCh">＋ 新增章節</button></div>
+  </div>
+  <div class="ed-foot"><button id="resetBtn">回復預設</button><span class="right"><button onclick="closeModal()">取消</button><button class="orange" id="saveBtn">儲存並同步</button></span></div>`;
+  dlg.innerHTML=h;
+  $("modal").classList.add("open");
+  if(keepScroll)$("edBody").scrollTop=bodyScroll;
+
+  dlg.querySelectorAll("[data-m]").forEach(el=>el.oninput=()=>{
+    const k=el.dataset.m;
+    ED.meta[k]=k==="appendix"?el.value.split("\n").map(x=>x.trim()).filter(Boolean):el.value;
+  });
+  dlg.querySelectorAll("[data-ch]").forEach(el=>el.oninput=()=>{ED.chapters[+el.dataset.ch].title=el.value});
+  dlg.querySelectorAll("[data-at]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.at.split(":").map(Number);ED.chapters[ci].articles[ai].title=el.value});
+  dlg.querySelectorAll("[data-ac]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.ac.split(":").map(Number);ED.chapters[ci].articles[ai].core=el.value.split("\n").map(x=>x.trim()).filter(Boolean)});
+  dlg.querySelectorAll("[data-ap]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.ap.split(":").map(Number);ED.chapters[ci].articles[ai].penalty=el.value.split("\n").map(x=>x.trim()).filter(Boolean)});
+  dlg.querySelectorAll("[data-act]").forEach(btn=>btn.onclick=()=>edAction(btn.dataset.act,+btn.dataset.ci,btn.dataset.ai===undefined?undefined:+btn.dataset.ai));
+  $("saveBtn").onclick=saveEditor;
+  $("resetBtn").onclick=async()=>{
+    if(!confirm("確定回復預設內容？全盟都會看到回復後的版本。"))return;
+    ED={meta:structuredClone(DEFAULT_META),chapters:structuredClone(DEFAULT_DATA)};
+    await saveEditor(true);
+  };
+}
+function edAction(act,ci,ai){
+  const chs=ED.chapters;
+  if(act==="addCh"){chs.push({title:"新章節",articles:[{title:"新條例",core:[],penalty:[]}]});}
+  else if(act==="delCh"){if(!confirm(`確定刪除「${chapterLabel(ci)} ${chs[ci].title}」整章？`))return;chs.splice(ci,1);}
+  else if(act==="upCh"&&ci>0){[chs[ci-1],chs[ci]]=[chs[ci],chs[ci-1]];}
+  else if(act==="downCh"&&ci<chs.length-1){[chs[ci+1],chs[ci]]=[chs[ci],chs[ci+1]];}
+  else if(act==="addArt"){chs[ci].articles.push({title:"新條例",core:[],penalty:[]});}
+  else if(act==="delArt"){if(!confirm(`確定刪除第${chs[ci].articles[ai].n}條「${chs[ci].articles[ai].title}」？後面條號會自動順延。`))return;chs[ci].articles.splice(ai,1);}
+  else if(act==="upArt"&&ai>0){const a=chs[ci].articles;[a[ai-1],a[ai]]=[a[ai],a[ai-1]];}
+  else if(act==="downArt"&&ai<chs[ci].articles.length-1){const a=chs[ci].articles;[a[ai+1],a[ai]]=[a[ai],a[ai+1]];}
+  renderEditor(true);
+  // open the affected chapter after structural change
+  const det=document.querySelectorAll("details.chapter");
+  const idx=act==="addCh"?det.length-1:ci;
+  if(det[idx])det[idx].open=true;
+}
+async function saveEditor(isReset){
+  edRenumber();
+  if(!String(ED.meta.title||"").trim())return alert("網站標題不可留空");
+  for(let i=0;i<ED.chapters.length;i++){
+    if(!String(ED.chapters[i].title||"").trim())return alert(chapterLabel(i)+"標題不可留空");
+    for(const a of ED.chapters[i].articles)if(!String(a.title||"").trim())return alert("第"+a.n+"條標題不可留空");
+  }
+  ED.meta.title=ED.meta.title.trim();
+  ED.meta.updatedAt=new Date().toISOString();
+  const btn=$("saveBtn");if(btn){btn.disabled=true;btn.textContent="同步中…"}
+  try{
+    const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:adminPassword,data:{meta:ED.meta,chapters:ED.chapters}})});
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"儲存失敗");
+    META=structuredClone(ED.meta);DATA=structuredClone(ED.chapters);
+    render();closeModal();toast(isReset?"已回復預設並同步":"已同步，全盟可見最新版本");
+  }catch(e){
+    alert(e.message);
+    if(btn){btn.disabled=false;btn.textContent="儲存並同步"}
+  }
 }
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 render();
 fetch("/api/data").then(r=>r.json()).then(j=>{
- if(j&&j.data&&j.data.meta&&Array.isArray(j.data.chapters)){META=j.data.meta;DATA=j.data.chapters;render()}
+  if(j&&j.data&&j.data.meta&&Array.isArray(j.data.chapters)){META=j.data.meta;DATA=j.data.chapters;render()}
 }).catch(()=>{});
 </script>
 </body>
