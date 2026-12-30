@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同盟土法・風格預覽</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:#eceae6;color:#222;line-height:1.7}
+.top{max-width:1100px;margin:auto;padding:28px 18px 6px}
+.top h1{margin:0 0 6px;font-size:28px}.top p{margin:0;color:#555}
+.grid{max-width:1100px;margin:auto;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.card.full{grid-column:1/-1}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee;flex-wrap:wrap}
+.bar strong{font-size:18px}.bar span{color:#777;font-size:13px;display:block}
+.bar button{font:inherit;font-weight:700;border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;white-space:nowrap}
+.pick{background:#1c1917;color:#fff;border:1px solid #1c1917}
+.zoom{background:#fff;border:1px solid #ccc}
+.mock{padding:22px}
+.mock h2{margin:2px 0 8px;font-size:30px;line-height:1.25}
+.mock .sub{font-size:12px;letter-spacing:.18em;font-weight:800}
+.mock .meta{font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.mock .notice{margin:14px 0;padding:10px 14px;font-size:14px}
+.mock .search{border-radius:999px;padding:10px 16px;font-size:14px;margin:12px 0}
+.mock h3{margin:18px 0 8px;font-size:19px}
+.mock article{padding:16px 18px}
+.mock .badge{display:inline-block;padding:1px 9px;font-weight:800;font-size:13px;border-radius:6px}
+.mock h4{display:inline;margin:0 0 0 8px;font-size:17px}
+.mock ol{margin:8px 0;padding-left:22px}
+.mock .pen{padding:8px 14px;font-size:14px;margin-top:10px}
+#chosen{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#1c1917;color:#fff;padding:12px 22px;border-radius:999px;transition:.3s;z-index:9;max-width:92vw;text-align:center}
+#chosen.show{transform:translate(-50%,0)}
+/* A 古籍宣紙 */
+.a{background:#f6f0e2;color:#2e2417;font-family:"Songti TC","PMingLiU","Noto Serif TC",serif}
+.a .sub{color:#a63d2a}.a .meta{color:#7a6a52}
+.a .notice{background:#efe4cb;border-left:4px solid #a63d2a}
+.a .search{background:#fffdf6;border:1px solid #d8c9a3;color:#8a7a5c}
+.a h3 span{color:#a63d2a;font-size:14px;letter-spacing:.15em}
+.a article{background:#fffdf6;border:1px solid #e0d2ae;box-shadow:3px 3px 0 #e7dcbd}
+.a .badge{background:#a63d2a;color:#fff;border-radius:2px}
+.a .pen{background:#f9e8e2;border-left:4px solid #a63d2a}
+/* B 現代簡約 */
+.b{background:#f7f8fa;color:#17202b}
+.b .sub{color:#2563eb}.b .meta{color:#64748b}
+.b .notice{background:#eff6ff;border-radius:12px}
+.b .search{background:#fff;border:1px solid #e2e8f0;color:#94a3b8;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.b h3 span{color:#2563eb;font-size:14px}
+.b article{background:#fff;border:1px solid #e8edf3;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.b .badge{background:#2563eb;color:#fff}
+.b .pen{background:#fff1f2;border-radius:12px}
+/* C 深色軍帳 */
+.c{background:#171512;color:#ece5d3}
+.c .sub{color:#c9a227}.c .meta{color:#a89f88}
+.c .notice{background:#221e17;border-left:4px solid #c9a227}
+.c .search{background:#221e17;border:1px solid #3a352a;color:#8d8471}
+.c h3 span{color:#c9a227;font-size:14px;letter-spacing:.15em}
+.c article{background:#201c16;border:1px solid #3a352a;border-radius:10px}
+.c .badge{background:#c9a227;color:#171512}
+.c .pen{background:#2b1d1a;border-left:4px solid #b3543f}
+/* D 竹青清新 */
+.d{background:#f2f7f0;color:#20301f}
+.d .sub{color:#3e7c4f}.d .meta{color:#63755f}
+.d .notice{background:#e4f0dd;border-radius:0 14px 14px 0;border-left:4px solid #5da271}
+.d .search{background:#fff;border:1.5px solid #cfe0c8;color:#8aa184}
+.d h3 span{color:#3e7c4f;font-size:14px}
+.d article{background:#fff;border:1px solid #dcead4;border-radius:18px}
+.d .badge{background:#3e7c4f;color:#fff;border-radius:999px}
+.d .pen{background:#fdf0ec;border-radius:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;padding:14px}.mock{padding:18px}.mock h2{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>揀一個風格</h1>
+<p>以下四款係同一版內容嘅唔同設計。㩒「放大預覽」睇大圖，揀好之後㩒「揀呢個」，再話我知字母就得，最終用邊款由你決定。</p>
+</div>
+<div class="grid" id="grid"></div>
+<div id="chosen"></div>
+<script>
+const styles=[
+ {id:"A",cls:"a",name:"古籍宣紙",desc:"米黃紙色、襯線字、硃紅印章感，最有「法典」味"},
+ {id:"B",cls:"b",name:"現代簡約",desc:"白底藍色、乾淨利落，似大型網站說明書"},
+ {id:"C",cls:"c",name:"深色軍帳",desc:"深底金字，夜晚睇舒服，有軍令感"},
+ {id:"D",cls:"d",name:"竹青清新",desc:"淡綠竹色、圓角柔和，清爽易讀"}
+];
+document.getElementById("grid").innerHTML=styles.map(s=>`
+<section class="card" id="card-${s.id}">
+ <div class="bar"><div><strong>${s.id}・${s.name}</strong><span>${s.desc}</span></div>
+ <div><button class="zoom" onclick="zoom('${s.id}')">放大預覽</button> <button class="pick" onclick="pick('${s.id}','${s.name}')">揀呢個</button></div></div>
+ <div class="mock ${s.cls}">
+  <div class="sub">同盟法規・即時查閱</div>
+  <h2>同盟土法 V3</h2>
+  <div class="meta"><span>生效日期：26年11月20日</span><span>適用地區：全地圖</span><span>著作人：鯊</span></div>
+  <div class="notice"><strong>生效公告：</strong>不溯及既往，生效前之違規須於公告後 24 小時內自行整改。</div>
+  <div class="search">搜尋條號、章節或關鍵字…</div>
+  <h3><span>第三章</span> 銅地佔領</h3>
+  <article><span class="badge">第4條</span><h4>銅地規定</h4>
+   <ol><li>八銅最多為 10 塊。</li><li>九銅、十銅為國家資源，禁打。</li></ol>
+   <div class="pen">⚠ 超打八銅者：24 小時內放棄超額銅地，每超額 1 塊罰款四資各 50 萬。</div>
+  </article>
+ </div>
+</section>`).join("");
+function zoom(id){
+  const c=document.getElementById("card-"+id);
+  const was=c.classList.contains("full");
+  document.querySelectorAll(".card").forEach(x=>x.classList.remove("full"));
+  if(!was){c.classList.add("full");c.scrollIntoView({behavior:"smooth"})}
+}
+function pick(id,name){
+  const el=document.getElementById("chosen");
+  el.textContent="你揀咗 "+id+"・"+name+" —— 返去同我講「用 "+id+"」就得";
+  el.classList.add("show");
+}
+</script>
+</body>
+</html>

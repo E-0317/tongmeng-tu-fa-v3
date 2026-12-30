@@ -19,9 +19,13 @@ h1{font-size:40px;line-height:1.2;margin:6px 0 10px;overflow-wrap:anywhere}
 .info div{padding:12px 14px;border-right:1px solid #e7e5e4;min-width:0}.info div:last-child{border-right:0}
 .info small{color:#78716c;font-size:12px;font-weight:700;display:block}
 .info strong{font-size:14px;line-height:1.45;display:block;margin-top:2px;overflow-wrap:anywhere}
-.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.actions{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:18px;align-items:stretch}
+.fontctl{display:flex;align-items:center;gap:10px;border:1px solid #d6d3d1;border-radius:999px;background:#fff;padding:8px 16px;min-height:44px}
+.fontctl .fl{font-weight:700;font-size:14px;white-space:nowrap}
+.fontctl input[type=range]{flex:1;min-width:70px;accent-color:#ea580c;height:28px}
+.fontctl .fv{font-size:13px;color:#57534e;min-width:34px;text-align:right}
 button,select{font:inherit;cursor:pointer}
-button{border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700;border:1px solid #d6d3d1;background:#fff;color:#1c1917}
+button{border-radius:999px;padding:9px 18px;min-height:44px;white-space:nowrap;font-weight:700;border:1px solid #d6d3d1;background:#fff;color:#1c1917}
 button:active{transform:scale(.98)}button:disabled{opacity:.55}
 .dark{background:#1c1917;color:#fff;border-color:#1c1917}
 .orange{background:#ea580c;color:#fff;border-color:#ea580c}
@@ -74,6 +78,8 @@ footer{text-align:center;color:#78716c;margin-top:28px;font-size:13px}
 details.chapter{border:1px solid #e7e5e4;border-radius:14px;margin:14px 0;background:#fff}
 details.chapter>summary{cursor:pointer;font-weight:900;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
 details.chapter>summary::-webkit-details-marker{display:none}
+.ch-title{flex:1;min-width:0;border:1px dashed #d6d3d1!important;border-radius:8px;padding:7px 10px!important;margin:0!important;font-weight:900;background:#fafaf9!important}
+.ch-title:focus{border-color:#ea580c!important;outline:none;background:#fff!important}
 .ch-body{padding:0 16px 16px;border-top:1px solid #f5f5f4}
 .art{border:1px solid #e7e5e4;border-radius:12px;padding:14px;margin:12px 0;background:#fafaf9}
 .art-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -92,7 +98,8 @@ details.chapter>summary::-webkit-details-marker{display:none}
  .info{grid-template-columns:1fr 1fr}.info div{border-bottom:1px solid #e7e5e4}
  .toolbar{margin:0 -16px;padding:12px 16px 8px}
  article{padding:18px}section{scroll-margin-top:150px}
- .actions button{flex:1}
+ .actions{grid-template-columns:1fr}
+ .actions button{width:100%}
  .modal{padding:0;align-items:stretch}
  .dialog{border-radius:0;max-height:100dvh;height:100dvh}
  .dialog.wide{max-width:none}
@@ -108,7 +115,7 @@ details.chapter>summary::-webkit-details-marker{display:none}
 <header>
 <div class="eyebrow" id="mSubtitle">同盟法規・即時查閱</div>
 <h1 id="mTitle">同盟土法 V3</h1>
-<div class="meta"><span>生效日期：<span id="mDate"></span></span><span>適用地區：全地圖</span><span>著作人：<span id="mAuthor"></span></span><span id="mUpdated"></span></div>
+<div class="meta"><span>生效日期：<span id="mDate"></span></span><span>適用地區：<span id="mArea">全地圖</span></span><span>著作人：<span id="mAuthor"></span></span></div>
 <div class="notice"><strong>生效公告：</strong><span id="mNotice"></span></div>
 <div class="info">
 <div><small>主責土地官</small><strong id="mChief"></strong></div>
@@ -117,8 +124,7 @@ details.chapter>summary::-webkit-details-marker{display:none}
 <div><small id="mAppendixLabel">附則</small><strong id="mAppendixCount"></strong></div>
 </div>
 <div class="actions">
-<button id="copyBtn">複製文字版</button>
-<button id="fontBtn" aria-label="切換字體大小">字體：標準</button>
+<div class="fontctl"><span class="fl">字體</span><span aria-hidden="true" style="font-size:13px">A</span><input type="range" id="fontRange" min="14" max="22" step="1" value="16" aria-label="字體大小"><span aria-hidden="true" style="font-size:20px;font-weight:700">A</span><span class="fv" id="fontVal">16</span></div>
 <button class="dark" id="adminBtn">管理員修改</button>
 </div>
 </header>
@@ -162,7 +168,7 @@ const DEFAULT_DATA=[
 {n:10,title:"執法程序",core:["罰款繳納規範：所有罰款須於裁定公告後「24 小時內」繳清至同盟倉庫。本法已明定金額之罰則一律照章執行，不得私自減免；僅於「本法未明定金額」或「情節特別重大須加重處罰」時，由盟主、副盟、土地官三人","覆議（上訴）機制：對土地官之初審處分不服者，可於「24 小時內」檢附新證據向「盟主／副盟」提出覆議（原裁定之土地官不得參與覆議表決），覆議結果為最終裁定，不得再行上訴。"],penalty:["逾期未繳罰款者：直接處以下野 48 小時（不保護領地）並加倍罰款；拒不執行者永久踢除。"]},
 {n:11,title:"特殊豁免",core:["以下情況免責：遊戲系統 BUG 導致異常佔地。"],penalty:[]}]}
 ];
-const DEFAULT_META={title:"同盟土法 V3",subtitle:"同盟法規・即時查閱",date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendixTitle:"附則",appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"],updatedAt:""};
+const DEFAULT_META={title:"同盟土法 V3",subtitle:"同盟法規・即時查閱",date:"26年11月20日",author:"鯊",notice:"不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置",area:"全地圖",chief:"暫無，接受自薦（目前由盟主代理）",deputy:"暫無，接受自薦",appendixTitle:"附則",appendix:["本法令解釋權歸［管理層］所有。","官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。"],updatedAt:""};
 let META=structuredClone(DEFAULT_META);
 let DATA=structuredClone(DEFAULT_DATA);
 let adminPassword="";
@@ -188,6 +194,7 @@ function renderMeta(){
   document.title=META.title||"同盟土法 V3";
   $("mTitle").textContent=META.title;$("mSubtitle").textContent=META.subtitle;
   $("mDate").textContent=META.date;$("mAuthor").textContent=META.author;
+  $("mArea").textContent=META.area||"全地圖";
   $("mNotice").textContent=META.notice;$("mChief").textContent=META.chief;$("mDeputy").textContent=META.deputy;
   const total=DATA.reduce((s,c)=>s+c.articles.length,0);
   $("mCounts").textContent=DATA.length+" 章・"+total+" 條";
@@ -195,8 +202,7 @@ function renderMeta(){
   $("mAppendixTitle").textContent=META.appendixTitle||"附則";
   $("mAppendixCount").textContent=(META.appendix||[]).length+" 項";
   $("mAppendix").innerHTML=(META.appendix||[]).map(x=>`<li>${esc(x)}</li>`).join("");
-  $("mUpdated").textContent=META.updatedAt?("最後更新："+new Date(META.updatedAt).toLocaleString("zh-HK",{dateStyle:"medium",timeStyle:"short"})):"";
-  $("mFooter").textContent=(META.title||"")+"・同盟法規即時查閱系統";
+  $("mFooter").textContent=(META.title||"")+"・同盟土地法查閱網站";
   $("nav").innerHTML=`<option value="">跳至章節…</option>`+DATA.map((ch,i)=>`<option value="ch-section-${i}">${chapterLabel(i)} ${esc(ch.title)}</option>`).join("")+`<option value="appendix-section">${esc(META.appendixTitle||"附則")}</option>`;
 }
 function render(){
@@ -230,19 +236,10 @@ addEventListener("scroll",()=>{$("topBtn").style.display=scrollY>600?"block":"no
 $("topBtn").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 $("q").addEventListener("input",render);
 $("clearBtn").onclick=()=>setQuery("");$("bannerClear").onclick=()=>setQuery("");
-$("fontBtn").onclick=()=>{
-  const large=document.body.classList.toggle("large");
-  $("fontBtn").textContent="字體："+(large?"大":"標準");
-  localStorage.setItem("tuFaFont",large?"large":"");
-};
-if(localStorage.getItem("tuFaFont")==="large"){$("fontBtn").click()}
-function plainText(){
-  let t=`${META.title}\n生效日期：${META.date}\n生效公告：${META.notice}\n主責土地官：${META.chief}\n代理土地官：${META.deputy}\n著作人：${META.author}\n`;
-  DATA.forEach((ch,i)=>{t+=`\n${chapterLabel(i)} ${ch.title}\n`;ch.articles.forEach(a=>{t+=`\n第${a.n}條 ${a.title}\n`;a.core.forEach((x,j)=>t+=`${j+1}. ${x}\n`);a.penalty.forEach(x=>t+=`• ${x}\n`)})});
-  return t+`\n${META.appendixTitle||"附則"}\n`+(META.appendix||[]).map((x,i)=>`${i+1}. ${x}`).join("\n");
-}
+function setFont(px){px=Math.min(22,Math.max(14,+px||16));document.body.style.fontSize=px+"px";$("fontRange").value=px;$("fontVal").textContent=px;localStorage.setItem("tuFaFontPx",px)}
+$("fontRange").addEventListener("input",e=>setFont(e.target.value));
+setFont(localStorage.getItem("tuFaFontPx")||16);
 function toast(msg){$("toast").textContent="✓ "+msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2800)}
-$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(plainText());toast("已複製完整文字版法規，可直接貼上至群組！")}catch{alert("複製失敗，請再試一次")}};
 
 // Admin edits are saved to the server (Vercel Blob via /api/data) and visible to everyone.
 const ADMIN_HASH="ab249923bac84ea0c597be03af1b8179b5ba4a67af6b2e7af6d035762a19a5c9";
@@ -274,11 +271,12 @@ function renderEditor(keepScroll){
   const dlg=$("dialog");dlg.className="dialog wide";
   const bodyScroll=keepScroll?($("edBody")?.scrollTop||0):0;
   const m=ED.meta;
-  let h=`<div class="ed-head"><h2>管理員編輯</h2><p>可改標題、章節和條例，亦可新增／刪除／排序。條號會自動順延，儲存後全盟即見最新版。</p></div><div class="ed-body" id="edBody">`;
+  let h=`<div class="ed-head"><h2>管理員編輯</h2><p>可改標題、章節和條例，亦可新增／刪除／排序。條號會自動順延，儲存後全盟即見最新版。${m.updatedAt?"最後更新："+new Date(m.updatedAt).toLocaleString("zh-HK",{dateStyle:"medium",timeStyle:"short"}):""}</p></div><div class="ed-body" id="edBody">`;
   h+=`<h3>網站標題與基本資訊</h3><div class="grid2">
     <label>網站標題<input data-m="title" value="${esc(m.title)}" placeholder="例如：同盟土法 V3"></label>
     <label>小標題<input data-m="subtitle" value="${esc(m.subtitle)}" placeholder="例如：同盟法規・即時查閱"></label>
     <label>生效日期<input data-m="date" value="${esc(m.date)}"></label>
+    <label>適用地區<input data-m="area" value="${esc(m.area||"全地圖")}"></label>
     <label>著作人<input data-m="author" value="${esc(m.author)}"></label>
     <label>主責土地官<input data-m="chief" value="${esc(m.chief)}"></label>
     <label>代理土地官<input data-m="deputy" value="${esc(m.deputy)}"></label>
@@ -286,9 +284,9 @@ function renderEditor(keepScroll){
   <label>生效公告<textarea data-m="notice">${esc(m.notice)}</textarea></label>
   <div class="grid2"><label>附則標題<input data-m="appendixTitle" value="${esc(m.appendixTitle||"附則")}"></label></div>
   <label>附則內容（每行一項）<textarea data-m="appendix">${esc((m.appendix||[]).join("\n"))}</textarea></label>`;
+  h+=`<div class="btnrow" style="margin:14px 0 4px"><button class="orange" data-act="addCh">＋ 新增章節</button></div>`;
   ED.chapters.forEach((ch,ci)=>{
-    h+=`<details class="chapter" ${ci===0?"open":""}><summary><span>${chapterLabel(ci)}・${esc(ch.title||"未命名")}（${ch.articles.length} 條）</span><span class="hint">展開編輯</span></summary><div class="ch-body">
-      <label>章節標題<input data-ch="${ci}" value="${esc(ch.title)}" placeholder="章節標題"></label>
+    h+=`<details class="chapter" ${ci===0?"open":""}><summary><span style="white-space:nowrap">${chapterLabel(ci)}・</span><input class="ch-title" data-ch="${ci}" value="${esc(ch.title)}" placeholder="未命名（直接在此修改）" aria-label="章節標題"><span class="hint" style="white-space:nowrap">${ch.articles.length} 條・展開</span></summary><div class="ch-body">
       <div class="btnrow">
         <button class="small" data-act="addArt" data-ci="${ci}">＋ 新增條例</button>
         <button class="small" data-act="upCh" data-ci="${ci}" ${ci===0?"disabled":""}>↑ 章節上移</button>
@@ -319,7 +317,7 @@ function renderEditor(keepScroll){
     const k=el.dataset.m;
     ED.meta[k]=k==="appendix"?el.value.split("\n").map(x=>x.trim()).filter(Boolean):el.value;
   });
-  dlg.querySelectorAll("[data-ch]").forEach(el=>el.oninput=()=>{ED.chapters[+el.dataset.ch].title=el.value});
+  dlg.querySelectorAll("[data-ch]").forEach(el=>{el.oninput=()=>{ED.chapters[+el.dataset.ch].title=el.value};el.onclick=e=>e.stopPropagation();el.onkeydown=e=>e.stopPropagation()});
   dlg.querySelectorAll("[data-at]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.at.split(":").map(Number);ED.chapters[ci].articles[ai].title=el.value});
   dlg.querySelectorAll("[data-ac]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.ac.split(":").map(Number);ED.chapters[ci].articles[ai].core=el.value.split("\n").map(x=>x.trim()).filter(Boolean)});
   dlg.querySelectorAll("[data-ap]").forEach(el=>el.oninput=()=>{const[ci,ai]=el.dataset.ap.split(":").map(Number);ED.chapters[ci].articles[ai].penalty=el.value.split("\n").map(x=>x.trim()).filter(Boolean)});
@@ -333,11 +331,11 @@ function renderEditor(keepScroll){
 }
 function edAction(act,ci,ai){
   const chs=ED.chapters;
-  if(act==="addCh"){chs.push({title:"新章節",articles:[{title:"新條例",core:[],penalty:[]}]});}
+  if(act==="addCh"){chs.push({title:"",articles:[{title:"",core:[],penalty:[]}]});}
   else if(act==="delCh"){if(!confirm(`確定刪除「${chapterLabel(ci)} ${chs[ci].title}」整章？`))return;chs.splice(ci,1);}
   else if(act==="upCh"&&ci>0){[chs[ci-1],chs[ci]]=[chs[ci],chs[ci-1]];}
   else if(act==="downCh"&&ci<chs.length-1){[chs[ci+1],chs[ci]]=[chs[ci],chs[ci+1]];}
-  else if(act==="addArt"){chs[ci].articles.push({title:"新條例",core:[],penalty:[]});}
+  else if(act==="addArt"){chs[ci].articles.push({title:"",core:[],penalty:[]});}
   else if(act==="delArt"){if(!confirm(`確定刪除第${chs[ci].articles[ai].n}條「${chs[ci].articles[ai].title}」？後面條號會自動順延。`))return;chs[ci].articles.splice(ai,1);}
   else if(act==="upArt"&&ai>0){const a=chs[ci].articles;[a[ai-1],a[ai]]=[a[ai],a[ai-1]];}
   else if(act==="downArt"&&ai<chs[ci].articles.length-1){const a=chs[ci].articles;[a[ai+1],a[ai]]=[a[ai],a[ai+1]];}
@@ -350,10 +348,6 @@ function edAction(act,ci,ai){
 async function saveEditor(isReset){
   edRenumber();
   if(!String(ED.meta.title||"").trim())return alert("網站標題不可留空");
-  for(let i=0;i<ED.chapters.length;i++){
-    if(!String(ED.chapters[i].title||"").trim())return alert(chapterLabel(i)+"標題不可留空");
-    for(const a of ED.chapters[i].articles)if(!String(a.title||"").trim())return alert("第"+a.n+"條標題不可留空");
-  }
   ED.meta.title=ED.meta.title.trim();
   ED.meta.updatedAt=new Date().toISOString();
   const btn=$("saveBtn");if(btn){btn.disabled=true;btn.textContent="同步中…"}
