@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同盟土法・新設計預覽</title>
+<style>
+:root{
+ --bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--sub:#6e6e73;--line:#e8e8ed;
+ --accent:#9a3412;--accent-soft:#fff4ec;--red:#c81e3a;--red-soft:#fff1f3;
+ --green:#15803d;--green-soft:#f0fdf4;--radius:20px;
+ --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+ line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.preview-bar{background:#1d1d1f;color:#fff;text-align:center;padding:10px 16px;font-size:14px}
+.preview-bar button{margin-left:10px;font:inherit;font-weight:700;border:0;border-radius:999px;padding:6px 16px;background:#fff;color:#1d1d1f;cursor:pointer;white-space:nowrap}
+nav{position:sticky;top:0;z-index:30;background:rgba(245,245,247,.82);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;flex:none}
+.nav-title{font-weight:800;font-size:17px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-sub{color:var(--sub);font-size:12px;line-height:1.3}
+.nav-spacer{flex:1}
+.btn{font:inherit;font-weight:700;border-radius:999px;padding:9px 18px;min-height:42px;cursor:pointer;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{max-width:1120px;margin:auto;padding:44px 20px 8px}
+.eyebrow{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.22em}
+.hero h1{font-size:52px;line-height:1.12;letter-spacing:-.01em;margin:10px 0 14px;font-weight:900}
+.hero .lead{color:var(--sub);font-size:18px;max-width:640px;margin:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:14px;box-shadow:var(--shadow)}
+.pill b{color:var(--sub);font-weight:600;margin-right:6px}
+.cards{max-width:1120px;margin:auto;padding:22px 20px 4px;display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.notice,.contact{border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.notice{background:var(--accent-soft);border:1px solid #f3ddcb}
+.contact{background:var(--green-soft);border:1px solid #d3ecd9}
+.notice small,.contact small{display:block;font-weight:800;font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+.notice small{color:var(--accent)}.contact small{color:var(--green)}
+.contact strong{font-size:19px}
+.stats{max-width:1120px;margin:auto;padding:14px 20px 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.stat small{color:var(--sub);font-size:12px;font-weight:700;display:block}
+.stat strong{font-size:17px;display:block;margin-top:2px;overflow-wrap:anywhere}
+.toolbar{position:sticky;top:63px;z-index:20;background:rgba(245,245,247,.88);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line);margin-top:26px}
+.tool-in{max-width:1120px;margin:auto;padding:14px 20px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 18px;box-shadow:var(--shadow)}
+.search svg{flex:none;color:var(--sub)}
+.search input{flex:1;min-width:0;border:0;outline:none;font:inherit;background:transparent;padding:11px 0}
+.fontctl{display:flex;align-items:center;gap:8px;padding:0 10px;border-left:1px solid var(--line);color:var(--sub);font-size:13px;white-space:nowrap}
+.fontctl input{width:84px;accent-color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:7px 16px;min-height:38px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{max-width:1120px;margin:auto;padding:28px 20px 20px;display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+aside{position:sticky;top:190px}
+aside h5{margin:0 0 10px;color:var(--sub);font-size:12px;letter-spacing:.16em}
+aside a{display:block;padding:8px 12px;border-radius:10px;font-size:14.5px;color:#3a3a3c}
+aside a:hover{background:#ececf0}
+aside a.on{background:var(--ink);color:#fff;font-weight:700}
+aside a span{color:var(--accent);font-weight:800;font-size:12px;margin-right:8px}
+aside a.on span{color:#ffb38a}
+section{scroll-margin-top:205px;margin-bottom:38px}
+.ch-head{display:flex;align-items:baseline;gap:12px;margin:0 4px 14px}
+.ch-head .no{color:var(--accent);font-weight:900;font-size:13px;letter-spacing:.18em;white-space:nowrap}
+.ch-head h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
+.ch-head .cnt{margin-left:auto;color:var(--sub);font-size:13px;white-space:nowrap}
+article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:14px}
+.art-top{display:flex;align-items:center;gap:12px}
+.num{background:var(--ink);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px;white-space:nowrap}
+article h3{margin:0;font-size:20px;font-weight:800}
+.label{font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--sub);margin:20px 0 8px}
+.label.red{color:var(--red)}
+ol.core{margin:0;padding:0;list-style:none;counter-reset:c}
+ol.core li{counter-increment:c;position:relative;padding:7px 0 7px 40px;border-top:1px solid #f2f2f5}
+ol.core li:first-child{border-top:0}
+ol.core li::before{content:counter(c);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;display:grid;place-items:center}
+.pen{background:var(--red-soft);border:1px solid #f6d3da;border-radius:14px;padding:14px 18px;margin-top:8px}
+.pen ul{margin:0;padding-left:20px}
+.appendix{background:#1d1d1f;color:#f5f5f7;border-radius:24px;padding:30px;scroll-margin-top:205px}
+.appendix h2{margin:0 0 12px;font-size:24px}
+.appendix ol{margin:0;padding-left:22px;color:#d6d6da}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 20px 46px}
+#topBtn{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-size:18px;cursor:pointer;display:none;z-index:25}
+.empty{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:44px 20px}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr;gap:0;padding-top:18px}
+ aside{display:none}
+ .cards{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .hero{padding-top:30px}.hero h1{font-size:38px}.hero .lead{font-size:16px}
+ .toolbar{top:62px}
+ section{scroll-margin-top:190px}
+ .fontctl input{width:64px}
+ .nav-sub{display:none}
+ article{padding:20px}
+}
+@media(max-width:480px){
+ .hero h1{font-size:33px}
+ .btn{padding:8px 14px}
+ .fontctl .fv{display:none}
+}
+</style>
+</head>
+<body>
+<div class="preview-bar">設計預覽・未套用正式網站（內容為節錄示範）<button onclick="document.getElementById('pick').textContent='返去同我講「用新設計」就得'">用呢個設計</button> <span id="pick"></span></div>
+<nav><div class="nav-in">
+ <div class="logo">土</div>
+ <div><div class="nav-title">同盟土法 V3</div><div class="nav-sub">同盟土地法查閱網站</div></div>
+ <div class="nav-spacer"></div>
+ <button class="btn btn-dark">管理員修改</button>
+</div></nav>
+
+<header class="hero">
+ <div class="eyebrow">同盟法規・即時查閱</div>
+ <h1>同盟土法 V3</h1>
+ <p class="lead">土地、飛地、銅地與攻城紀律，一處查清。搜尋條號或關鍵字，即刻搵到相關條例。</p>
+ <div class="pills">
+  <span class="pill"><b>生效日期</b>26年11月20日</span>
+  <span class="pill"><b>適用地區</b>全地圖</span>
+  <span class="pill"><b>著作人</b>鯊</span>
+ </div>
+</header>
+
+<div class="cards">
+ <div class="notice"><small>生效公告</small>不溯及既往，生效前之違規須於公告後 24 小時內自行整改，逾期依本法處置。</div>
+ <div class="contact"><small>土地問題聯絡誰</small><strong>主責土地官 色軟堂</strong><br>代理：鯊丨潁川丨漢</div>
+</div>
+<div class="stats">
+ <div class="stat"><small>主責土地官</small><strong>色軟堂</strong></div>
+ <div class="stat"><small>代理土地官</small><strong>鯊丨潁川丨漢</strong></div>
+ <div class="stat"><small>章節</small><strong>9 章・11 條</strong></div>
+ <div class="stat"><small>附則</small><strong>2 項</strong></div>
+</div>
+
+<div class="toolbar"><div class="tool-in">
+ <div class="search">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="搜尋條號、章節或關鍵字，如：第4條、銅地、偷跑">
+  <label class="fontctl">字體 <input type="range" id="fr" min="14" max="22" value="16" aria-label="字體大小"> <span class="fv" id="fv">16</span></label>
+ </div>
+ <div class="chips" id="chips"></div>
+</div></div>
+
+<div class="layout">
+ <aside><h5>目錄</h5><div id="toc"></div></aside>
+ <main>
+  <div id="content"></div>
+  <div class="empty" id="empty"><h2>找不到符合的條例</h2><p>換個關鍵字再試。</p></div>
+  <div class="appendix" id="appendix"><h2>附則</h2>
+   <ol><li>本法令解釋權歸［管理層］所有。</li><li>官員理應熟知法令，如知法犯法：初犯罰 3 倍，再犯革除官位並罰 5 倍。</li></ol>
+  </div>
+ </main>
+</div>
+<footer>同盟土法 V3・同盟土地法查閱網站</footer>
+<button id="topBtn" aria-label="回到頂部">↑</button>
+<script>
+const DATA=[
+ {t:"土地權屬規範",arts:[
+  {n:1,t:"主城保護區",core:["主城周邊 3 格、分城周邊 1 格劃為「保地」，無論土地等級，禁止任何盟友「飛地」或「連地佔領」（經同意除外）。","若主城保地區域重疊，則採「先到先得」原則。"],pen:[]},
+  {n:2,t:"圈地禁令",core:["嚴禁包圍高級資源地（7–10 級）之「圈地行為」。"],pen:[]}]},
+ {t:"飛地與糾紛處理",arts:[
+  {n:3,t:"過免可飛",core:["因賽季變動，S1 規則已不適用，故修改為過免可飛。"],pen:[]}]},
+ {t:"銅地佔領",arts:[
+  {n:4,t:"銅地規定",core:["八銅最多為 10 塊。","九銅、十銅為國家資源，禁打。符合門檻者可向盟主申請，經核准後方可佔領。"],pen:["超打八銅者：24 小時內放棄超額銅地，每超額 1 塊罰款四資各 50 萬。","偷打九、十銅者：12 小時內強制放地，並罰款四資各 50 萬。"]}]},
+ {t:"攻城紀律",arts:[
+  {n:5,t:"攻城",core:["攻城時必須嚴格按照指揮官規定，於準確時間秒壓，嚴禁偷跑。"],pen:["偷跑者按提前秒數計算，每秒罰款「四資各 2 萬」。"]}]}
+];
+const CN=["一","二","三","四","五","六","七","八","九","十"];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+ const q=$("q").value.trim();let total=0,html="";
+ DATA.forEach((ch,i)=>{
+  const arts=ch.arts.filter(a=>!q||JSON.stringify(["第"+CN[i]+"章",ch.t,"第"+a.n+"條",a]).includes(q));
+  if(!arts.length)return;total+=arts.length;
+  html+=`<section id="ch-${i}"><div class="ch-head"><span class="no">第${CN[i]}章</span><h2>${esc(ch.t)}</h2><span class="cnt">共 ${arts.length} 條</span></div>`;
+  arts.forEach(a=>{
+   html+=`<article><div class="art-top"><span class="num">第${a.n}條</span><h3>${esc(a.t)}</h3></div>`;
+   if(a.core.length)html+=`<div class="label">核心規則</div><ol class="core">${a.core.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+   if(a.pen.length)html+=`<div class="label red">⚠ 違規罰則／注意事項</div><div class="pen"><ul>${a.pen.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+   html+="</article>";
+  });
+  html+="</section>";
+ });
+ $("content").innerHTML=html;
+ $("empty").style.display=q&&!total?"block":"none";
+ document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.textContent===(q||"全部")));
+}
+const chips=["全部","保地","飛地","銅地","攻城","罰則"];
+$("chips").innerHTML=chips.map(c=>`<button class="chip" onclick="document.getElementById('q').value='${c==="全部"?"":c}';render()">${c}</button>`).join("");
+$("toc").innerHTML=DATA.map((ch,i)=>`<a href="#ch-${i}"><span>第${CN[i]}章</span>${ch.t}</a>`).join("")+`<a href="#appendix"><span>附則</span>附則</a>`;
+$("q").addEventListener("input",render);
+$("fr").addEventListener("input",e=>{document.body.style.fontSize=e.target.value+"px";$("fv").textContent=e.target.value});
+addEventListener("scroll",()=>{$("topBtn").style.display=scrollY>600?"block":"none"},{passive:true});
+$("topBtn").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+render();
+</script>
+</body>
+</html>
