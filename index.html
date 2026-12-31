@@ -117,6 +117,53 @@ details.chapter>summary::-webkit-details-marker{display:none}
  .ed-foot button{flex:1}
  select{max-width:42%}
 }
+
+/* ===== 現代典章查閱系統 design ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap');
+body{background:#f4eee1;color:#1f1b16}
+.wrap{max-width:920px}
+h1,.eyebrow+ h1{font-family:"Noto Serif TC",serif}
+h1{font-size:48px;letter-spacing:.02em}
+.eyebrow{color:#8a6d3b;font-weight:700;letter-spacing:.14em}
+.eyebrow::before{content:"● ";color:#9b2c2c;font-size:10px}
+.meta{color:#7a6f5f}
+.notice{background:#f8f1df;border:1px solid #e3d9c6;border-left:3px solid #8a6d3b;border-radius:12px}
+.info div,.card,article{background:#fffefa;border:1px solid #e3d9c6;border-radius:12px;box-shadow:0 1px 3px rgba(90,70,40,.05),0 6px 16px rgba(90,70,40,.04)}
+article{border-radius:16px;padding:26px}
+article h3,section>h2,h2{font-family:"Noto Serif TC",serif}
+.badge{background:#23201c;border-radius:6px}
+.chip{border-radius:999px;border-color:#e3d9c6;background:#fff}
+.chip.on,.chip.active{background:#9b2c2c;color:#fff;border-color:#9b2c2c}
+button,select,input[type=search],input[type=text],input[type=password],textarea{border-radius:10px}
+button.orange,.orange{background:#9b2c2c;border-color:#9b2c2c;color:#fff}
+.toolbar{background:rgba(244,238,225,.94);border-bottom:1px solid #e3d9c6}
+.penalty{background:#fdf0ee;border:1px solid #efd2cc;border-left:3px solid #9b2c2c;border-radius:12px}
+.appendix{background:#fffefa;color:#1f1b16;border:1px solid #e3d9c6;border-top:3px solid #9b2c2c;border-radius:16px}
+#sidebar{display:none}
+@media(min-width:1025px){
+ body{display:flex;align-items:flex-start}
+ #sidebar{display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;width:258px;flex:0 0 258px;background:#fbf7ee;border-right:1px solid #e3d9c6;padding:22px 18px;overflow-y:auto}
+ #mainWrap{flex:1;min-width:0}
+ .actions{display:none}
+ .toolbar .search{display:none}
+ .toolbar{top:0}
+}
+.sb-logo{display:flex;gap:11px;align-items:center;margin-bottom:20px}
+.sb-stamp{width:38px;height:38px;background:#9b2c2c;color:#fff;border-radius:8px;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;box-shadow:0 2px 6px rgba(155,44,44,.3)}
+.sb-logo b{font-family:"Noto Serif TC",serif;font-size:19px;display:block;line-height:1.2}
+.sb-logo small{color:#8a7d6b;letter-spacing:.22em;font-size:11px}
+#sbSearch{width:100%;padding:11px 13px;border:1px solid #e3d9c6;background:#fff;font:inherit;margin-bottom:20px}
+.sb-label{font-size:12px;color:#8a7d6b;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.sb-nav button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:none;border-left:3px solid transparent;border-radius:6px;padding:8px 9px;font:inherit;font-size:14px;text-align:left;cursor:pointer;color:#1f1b16}
+.sb-nav button:hover{background:#f9e8e6}
+.sb-nav .num{color:#9b2c2c;font-weight:700;font-size:13px}
+.sb-nav .cnt{margin-left:auto;color:#8a7d6b;font-size:12px}
+.sb-foot{margin-top:auto;padding-top:18px;display:grid;gap:10px}
+.sb-font{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e3d9c6;border-radius:10px;padding:6px 8px}
+.sb-font button{border:none;background:none;font:inherit;cursor:pointer;padding:4px 10px}
+#sbLang{width:100%;padding:10px;border:1px solid #e3d9c6;background:#fff;font:inherit}
+#sbAdmin{width:100%;padding:11px;background:#fff;border:1px solid #e3d9c6;font:inherit;cursor:pointer}
+#sbAdmin:hover{background:#9b2c2c;color:#fff}
 </style>
 </head>
 <body>
@@ -513,6 +560,49 @@ setTimeout(showMain,3500);
 fetch("/api/data").then(r=>r.json()).then(j=>{
   if(j&&j.data&&j.data.meta&&Array.isArray(j.data.chapters)){META=j.data.meta;DATA=j.data.chapters;if(j.data.en){enMap={...j.data.en,...enMap}}}showMain()
 }).catch(()=>showMain());
+</script>
+
+<script>
+(function(){
+ const sb=document.createElement("aside");sb.id="sidebar";
+ sb.innerHTML=`<div class="sb-logo"><div class="sb-stamp">土</div><div><b id="sbTitle">同盟土法</b><small>典章查閱系統</small></div></div>
+ <input id="sbSearch" type="search" placeholder="搜尋條號、章節或關鍵字…">
+ <div class="sb-label">章節目錄</div><nav class="sb-nav" id="sbNav"></nav>
+ <div class="sb-foot">
+  <div class="sb-font"><button id="sbMinus">A-</button><span id="sbFontVal">16</span><button id="sbPlus">A+</button></div>
+  <select id="sbLang"><option value="zh-Hant">繁體（香港）</option><option value="zh-Hans">简体（中国）</option><option value="en-GB">English (UK)</option></select>
+  <button id="sbAdmin">✎ 管理員修改</button>
+ </div>`;
+ document.body.prepend(sb);
+ const q=document.getElementById("q"),sbs=document.getElementById("sbSearch");
+ sbs.addEventListener("input",()=>{q.value=sbs.value;q.dispatchEvent(new Event("input",{bubbles:true}))});
+ q.addEventListener("input",()=>{if(sbs.value!==q.value)sbs.value=q.value});
+ const lang=document.getElementById("langSel"),sbl=document.getElementById("sbLang");
+ sbl.value=lang.value;
+ sbl.addEventListener("change",()=>{lang.value=sbl.value;lang.dispatchEvent(new Event("change",{bubbles:true}))});
+ lang.addEventListener("change",()=>sbl.value=lang.value);
+ document.getElementById("sbAdmin").onclick=()=>document.getElementById("adminBtn").click();
+ const fr=document.getElementById("fontRange");
+ const syncF=()=>document.getElementById("sbFontVal").textContent=fr.value;
+ fr.addEventListener("input",syncF);syncF();
+ const step=d=>{fr.value=Math.min(22,Math.max(14,+fr.value+d));fr.dispatchEvent(new Event("input",{bubbles:true}));syncF()};
+ document.getElementById("sbMinus").onclick=()=>step(-1);
+ document.getElementById("sbPlus").onclick=()=>step(1);
+ let built="";
+ setInterval(()=>{
+  if(typeof DATA==="undefined"||!DATA.length)return;
+  const key=DATA.map(c=>c.title+c.articles.length).join("|")+(META.title||"");
+  if(key===built)return;built=key;
+  document.getElementById("sbTitle").textContent=META.title||"同盟土法";
+  document.getElementById("sbNav").innerHTML=DATA.map((ch,i)=>
+   `<button data-i="${i}"><span class="num">${String(i+1).padStart(2,"0")}</span><span>${ch.title}</span><span class="cnt">${ch.articles.length}</span></button>`).join("")
+   +`<button data-app="1"><span class="num">—</span><span>${META.appendixTitle||"附則"}</span><span class="cnt">${(META.appendix||[]).length}</span></button>`;
+  document.querySelectorAll("#sbNav button").forEach(b=>b.onclick=()=>{
+   const el=b.dataset.app?document.getElementById("appendix-section"):document.getElementById("ch-section-"+b.dataset.i);
+   if(el)el.scrollIntoView({behavior:"smooth"});
+  });
+ },600);
+})();
 </script>
 </body>
 </html>
