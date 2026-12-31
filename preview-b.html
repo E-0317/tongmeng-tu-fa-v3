@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>預覽 B 新中式簡約風</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",sans-serif;line-height:1.75}
+.wrap{max-width:920px;margin:auto;padding:0 20px 70px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topin{max-width:920px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-family:var(--serif)}
+.top b{font-family:var(--serif);font-size:17px}.top .sp{flex:1}
+.top select,.top button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 10px;color:var(--muted);font:inherit;font-size:14px}
+.banner{background:var(--accent);color:#fff;text-align:center;padding:9px;font-size:14px}
+.hero{padding:52px 0 26px;text-align:var(--heroAlign)}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.18em;font-size:13px}
+h1{font-family:var(--serif);font-size:clamp(38px,7vw,58px);line-height:1.15;margin:10px 0}
+.seal{display:inline-grid;place-items:center;width:46px;height:46px;background:#9b2c2c;color:#fff;border-radius:7px;font-family:var(--serif);font-weight:900;font-size:22px;vertical-align:middle;margin-left:10px;transform:rotate(-3deg)}
+.sub{color:var(--muted);font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted)}
+.notice{background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px}
+.contact{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.contact button{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px;font:inherit}
+.toolbar{position:sticky;top:63px;z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:10px}
+.searchrow input{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;background:var(--card)}
+.searchrow select{border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--card);max-width:42vw}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toolbar.slim .chips{display:none}
+h2.ch{font-family:var(--serif);font-size:27px;margin:44px 0 4px}
+.chsub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.03)}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:7px;padding:2px 10px;font-size:13px;font-weight:700}
+.card h3{display:inline;font-family:var(--serif);font-size:21px;margin-left:9px}
+.card ol{margin:14px 0 0;padding-left:22px}.card li{margin:7px 0}
+.kv{margin-top:14px;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.kv b{color:var(--accent);white-space:nowrap}
+.penalty{margin-top:16px;background:#fdf3f3;border-left:3px solid #c05656;border-radius:8px;padding:12px 16px}
+.penalty b{color:#9b2c2c}.penalty ol{margin-top:6px}
+.appendix{margin-top:48px;background:var(--tint);border-top:2px solid var(--accent);border-radius:12px;padding:24px}
+.appendix h2{font-family:var(--serif);margin-top:0}
+footer{text-align:center;color:var(--muted);padding:36px 0 0;font-size:14px}
+@media(max-width:640px){.hero{padding-top:34px}.card{padding:18px}.top .hide{display:none}}
+</style><style>:root{--bg:#f7f3eb;--card:#fffdf8;--ink:#1e242b;--muted:#7a7264;--line:#e6ddcb;--accent:#9b2c2c;--tint:#f1efe a;--tint:#f1efea;--serif:"Noto Serif TC",serif;--heroAlign:left}</style></head><body>
+<div class="banner">設計預覽 B・新中式簡約風（尚未套用至正式網站）</div>
+<div class="top"><div class="topin"><div class="logo">土</div><b id="tTitle">同盟土法</b><div class="sp"></div>
+<span class="hide" style="color:var(--muted);font-size:14px">字體</span><input class="hide" type="range" min="14" max="22" value="16" id="fs" style="width:90px">
+<select><option>中文繁體（香港）</option><option>中文簡體（中國）</option><option>English (UK)</option></select>
+<button>管理員</button></div></div>
+<main class="wrap">
+<header class="hero"><div class="eyebrow" id="tSub">同盟土地法</div><h1><span id="hTitle">同盟土法</span><span class="seal">鯊</span></h1>
+<div class="sub">土地規則・即時查閱</div>
+<div class="meta" id="meta"></div>
+<div class="notice" id="notice"></div>
+<div class="contact"><span id="contact"></span><button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('contact').textContent);this.textContent='已複製'">複製</button></div>
+</header>
+<div class="toolbar" id="toolbar"><div class="searchrow"><input id="q" type="search" placeholder="搜尋條號、章節或關鍵字"><select id="nav"></select></div><div class="chips" id="chips"></div></div>
+<div id="content"></div>
+<div class="appendix"><h2 id="appT">附則</h2><ol id="app"></ol></div>
+<footer id="foot"></footer></main>
+<script>
+let META={},DATA=[],q="",chip="全部";
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CN=["一","二","三","四","五","六","七","八","九","十","十一","十二"];
+function fix(t){return t.replace("管理層可依第 10 條加罰","管理層可依第 11 條加罰").replace(/^-九銅 45000戰功$/,"九銅 45,000戰功").replace(/^-十銅 60000戰功$/,"十銅 60,000戰功").replace(/^非特殊情況，盟友戰平不得搶地$/,"非特殊情況，盟友戰平不得搶地。")}
+function isData(t){return /→|戰功$/.test(t)}
+function kv(t){const m=t.split("→");if(m.length>1)return `<div><span>${esc(m[0].trim())}</span><b>${esc(m[1].trim())}</b></div>`;
+ const m2=t.match(/^(.+?)\s+([\d,]+戰功)$/);if(m2)return `<div><span>${esc(m2[1])}</span><b>${esc(m2[2])}</b></div>`;return `<div><span>${esc(t)}</span></div>`}
+function render(){
+ $("tTitle").textContent=META.title;$("hTitle").textContent=META.title;$("tSub").textContent=META.subtitle||"";
+ let n=0;DATA.forEach(ch=>ch.articles.forEach(a=>a.n=++n));
+ $("meta").innerHTML=[["生效日期",META.date],["適用地區",META.area],["主責土地官",META.chief],["代理土地官",META.deputy],["章節",DATA.length+" 章・"+n+" 條"]].map(x=>`<span class="pill">${x[0]}：${esc(x[1]||"")}</span>`).join("");
+ $("notice").textContent=META.notice||"";
+ $("contact").textContent="土地問題可聯絡：主責土地官 "+(META.chief||"")+"／代理土地官 "+(META.deputy||"");
+ $("nav").innerHTML='<option value="">跳至章節…</option>'+DATA.map((ch,i)=>`<option value="ch${i}">第${CN[i]}章 ${esc(ch.title)}</option>`).join("")+'<option value="appT">附則</option>';
+ const tags=["全部",...new Set(DATA.flatMap(ch=>ch.articles.map(a=>a.title)))];
+ $("chips").innerHTML=tags.map(t=>`<button class="chip ${t===chip?"on":""}" onclick="chip='${t}';render()">${esc(t)}</button>`).join("");
+ $("content").innerHTML=DATA.map((ch,i)=>{
+  const arts=ch.articles.filter(a=>(chip==="全部"||a.title===chip)&&(!q||JSON.stringify(a).includes(q)||ch.title.includes(q)));
+  if(!arts.length)return "";
+  return `<h2 class="ch" id="ch${i}">第${CN[i]}章　${esc(ch.title)}</h2><div class="chsub">共 ${ch.articles.length} 條</div>`+arts.map(a=>{
+   const data=a.core.filter(isData),normal=a.core.filter(t=>!isData(t));
+   return `<article class="card"><span class="badge">第 ${a.n} 條</span><h3>${esc(a.title)}</h3>
+   ${normal.length?`<ol>${normal.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}
+   ${data.length?`<div class="kv">${data.map(kv).join("")}</div>`:""}
+   ${a.penalty.length?`<div class="penalty"><b>違規罰則／注意事項</b><ol>${a.penalty.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>`:""}
+   </article>`}).join("");
+ }).join("")||'<p style="color:var(--muted);padding:30px 0">找不到符合的條例。</p>';
+ $("appT").textContent=META.appendixTitle||"附則";
+ $("app").innerHTML=(META.appendix||[]).map(t=>`<li>${esc(t)}</li>`).join("");
+ $("foot").textContent=(META.title||"")+"・同盟土地法查閱網站";
+}
+$("q").oninput=e=>{q=e.target.value.trim();render()};
+$("nav").onchange=e=>{if(e.target.value)document.getElementById(e.target.value).scrollIntoView({behavior:"smooth"})};
+$("fs").oninput=e=>document.body.style.fontSize=e.target.value+"px";
+addEventListener("scroll",()=>$("toolbar").classList.toggle("slim",scrollY>560),{passive:true});
+fetch("/api/data").then(r=>r.json()).then(j=>{
+ META=j.data.meta;DATA=j.data.chapters.map(ch=>({title:ch.title,articles:ch.articles.filter(a=>!((!a.title||a.title==="未命名條例")&&!(a.core||[]).length&&!(a.penalty||[]).length)).map(a=>({title:a.title,core:(a.core||[]).map(fix),penalty:(a.penalty||[]).map(fix)}))}));
+ render();
+});
+</script></body></html>
