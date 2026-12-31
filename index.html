@@ -534,13 +534,13 @@ async function saveEditor(isReset){
   }
 }
 $("copyContact").onclick=async()=>{try{await navigator.clipboard.writeText($("mContact").textContent);toast("已複製聯絡人")}catch{}};
-$("maintOk").onclick=()=>$("maintModal").classList.remove("open");
+$("maintOk").onclick=()=>{$("maintModal").classList.remove("open");document.body.style.overflow=""};
 $("maintPwEye").onclick=()=>{const i=$("maintPw");i.type=i.type==="password"?"text":"password";i.focus()};
 const maintSubmit=async()=>{
   const v=$("maintPw").value.trim();if(!v)return alert("請輸入密碼");
   if(await hash(v)!==ADMIN_HASH)return alert("密碼錯誤");
   adminPassword=v;sessionStorage.setItem("tuFaAdminUnlock","1");
-  $("maintModal").classList.remove("open");toast("已以管理員身分進入");
+  $("maintModal").classList.remove("open");document.body.style.overflow="";toast("已以管理員身分進入");
 };
 $("maintPwOk").onclick=maintSubmit;
 $("maintPw").onkeydown=e=>{if(e.key==="Enter")maintSubmit()};
