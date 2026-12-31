@@ -188,6 +188,14 @@ ul.dash li::before{content:"–";position:absolute;left:0;color:#9b2c2c}
  #mobileBar button{border:1px solid #e3d9c6;background:#fff;border-radius:9px;padding:8px 12px;font:inherit}
  #sidebar.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:60;box-shadow:8px 0 30px rgba(0,0,0,.18)}
 }
+
+@media(max-width:1024px){
+ #sidebar{display:none}
+ #sidebar.open{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);height:100dvh;background:#fbf7ee;border-right:1px solid #e3d9c6;padding:22px 18px;overflow-y:auto;z-index:60;box-shadow:8px 0 30px rgba(60,40,20,.22)}
+ body{display:block}
+ h1{font-size:38px}
+ .info{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
@@ -454,6 +462,13 @@ function renderEditor(keepScroll){
   const bodyScroll=keepScroll?($("edBody")?.scrollTop||0):0;
   const m=ED.meta;
   let h=`<div class="ed-head"><h2>管理員編輯</h2>${m.updatedAt?`<p>最後更新：${new Date(m.updatedAt).toLocaleString("zh-HK",{dateStyle:"medium",timeStyle:"short"})}</p>`:""}</div><div class="ed-body" id="edBody">`;
+  h+=`<h3>維護模式</h3>
+  <div class="btnrow" style="margin-bottom:12px;flex-wrap:wrap"><button type="button" id="maintToggle" class="${m.maintenanceOn?"orange":""}">維護模式：${m.maintenanceOn?"開啟中（點擊關閉）":"關閉（點擊開啟）"}</button>
+<button type="button" id="maintAllow" class="${m.maintenanceAccess!=="block"?"orange":""}">可進入查詢</button>
+<button type="button" id="maintBlock" class="${m.maintenanceAccess==="block"?"orange":""}">不可進入查詢</button></div>
+<p style="color:#78716c;font-size:13px;margin:-4px 0 12px">「不可進入查詢」時，訪客只會看到維護畫面；管理員可在維護畫面輸入密碼進入。</p>
+  <label>維護提示文字<textarea data-m="maintenanceText" placeholder="正在維護，目前版本僅供參考，請留意最新更新。">${esc(m.maintenanceText||"")}</textarea></label>
+  <label>維護時間<input data-m="maintenanceTime" value="${esc(m.maintenanceTime||"")}" placeholder="例如：12月31日 08:00–10:00"></label>`;
   h+=`<h3>網站標題與基本資訊</h3><div class="grid2">
     <label>網站標題<input data-m="title" value="${esc(m.title)}" placeholder="例如：同盟土法 V3"></label>
     <label>小標題<input data-m="subtitle" value="${esc(m.subtitle)}" placeholder="例如：同盟法規・即時查閱"></label>
@@ -467,13 +482,6 @@ function renderEditor(keepScroll){
   <h3>介面文字</h3><p class="hint">網站所有標籤文字均可在此修改。</p><div class="grid2">
   ${[["date","生效日期標籤"],["area","適用地區標籤"],["author","著作人標籤"],["notice","生效公告標籤"],["chief","主責土地官標籤"],["deputy","代理土地官標籤"],["chapters","章節標籤"],["contact","聯絡人標籤"],["core","核心規則標籤"],["penalty","罰則標籤"],["admin","管理員按鈕"],["font","字體標籤"],["jump","章節跳轉標籤"],["clear","清除篩選按鈕"],["emptyTitle","無結果標題"],["emptyHint","無結果提示"],["showAll","顯示全部按鈕"],["footer","頁尾文字"],["maintTitle","維護彈窗標題"],["maintOk","維護彈窗按鈕"],["maintTime","維護時間標籤"],["transNote","翻譯提示文字"],["transFail","翻譯失敗提示"],["translating","翻譯中提示"]].map(([k,name])=>`<label>${name}<input data-l="${k}" value="${esc((m.labels||{})[k]||"")}"></label>`).join("")}
   </div><label>搜尋欄提示文字<input data-l="search" value="${esc((m.labels||{}).search||"")}"></label>
-  <h3>維護模式</h3>
-  <div class="btnrow" style="margin-bottom:12px;flex-wrap:wrap"><button type="button" id="maintToggle" class="${m.maintenanceOn?"orange":""}">維護模式：${m.maintenanceOn?"開啟中（點擊關閉）":"關閉（點擊開啟）"}</button>
-<button type="button" id="maintAllow" class="${m.maintenanceAccess!=="block"?"orange":""}">可進入查詢</button>
-<button type="button" id="maintBlock" class="${m.maintenanceAccess==="block"?"orange":""}">不可進入查詢</button></div>
-<p style="color:#78716c;font-size:13px;margin:-4px 0 12px">「不可進入查詢」時，訪客只會看到維護畫面；管理員可在維護畫面輸入密碼進入。</p>
-  <label>維護提示文字<textarea data-m="maintenanceText" placeholder="正在維護，目前版本僅供參考，請留意最新更新。">${esc(m.maintenanceText||"")}</textarea></label>
-  <label>維護時間<input data-m="maintenanceTime" value="${esc(m.maintenanceTime||"")}" placeholder="例如：12月31日 08:00–10:00"></label>
   <label>生效公告<textarea data-m="notice">${esc(m.notice)}</textarea></label>
   <div class="grid2"><label>附則標題<input data-m="appendixTitle" value="${esc(m.appendixTitle||"附則")}"></label></div>
   <label>更新紀錄（每行一項，可留空）<textarea data-m="changelog">${esc((m.changelog||[]).join("\n"))}</textarea></label>
