@@ -164,6 +164,30 @@ button.orange,.orange{background:#9b2c2c;border-color:#9b2c2c;color:#fff}
 #sbLang{width:100%;padding:10px;border:1px solid #e3d9c6;background:#fff;font:inherit}
 #sbAdmin{width:100%;padding:11px;background:#fff;border:1px solid #e3d9c6;font:inherit;cursor:pointer}
 #sbAdmin:hover{background:#9b2c2c;color:#fff}
+
+/* faithful replica refinements */
+.chhead h2 span{color:#9b2c2c;font-size:13px;font-family:"Noto Sans TC",sans-serif;font-weight:700;margin-right:10px;letter-spacing:.08em}
+.chhead{margin-top:36px}.chhead .count{color:#8a7d6b;font-size:13px}
+.cats{float:right}.cat{display:inline-block;background:#faf4e6;border:1px solid #e3d9c6;color:#7a5c2e;border-radius:6px;padding:1px 8px;font-size:11px;margin-left:6px}
+.label{color:#8a7d6b;font-size:12px;letter-spacing:.12em}
+ul.rules{list-style:none;padding-left:4px}ul.rules li{position:relative;padding-left:16px;margin:8px 0}
+ul.rules li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:#9b2c2c}
+ul.dash{list-style:none;padding-left:4px}ul.dash li{position:relative;padding-left:16px;margin:6px 0}
+ul.dash li::before{content:"–";position:absolute;left:0;color:#9b2c2c}
+.dtable{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.dtable th{background:#f7f0df;text-align:left;padding:9px 12px;border-bottom:1px solid #e3d9c6;color:#7a5c2e}
+.dtable td{padding:9px 12px;border-bottom:1px solid #eee3cd}
+.dtable td b{color:#9b2c2c}
+.info{gap:14px;background:none;border:none;overflow:visible}
+.info div{background:#fffefa;border:1px solid #e3d9c6;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(90,70,40,.05)}
+.info small{color:#8a7d6b;letter-spacing:.1em}
+#topBtn{border-radius:50%;width:46px;height:46px;background:#fff;border:1px solid #e3d9c6;box-shadow:0 4px 14px rgba(90,70,40,.15)}
+#mobileBar{display:none}
+@media(max-width:1024px){
+ #mobileBar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:#fbf7ee;border-bottom:1px solid #e3d9c6;padding:10px 16px}
+ #mobileBar button{border:1px solid #e3d9c6;background:#fff;border-radius:9px;padding:8px 12px;font:inherit}
+ #sidebar.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:60;box-shadow:8px 0 30px rgba(0,0,0,.18)}
+}
 </style>
 </head>
 <body>
@@ -177,15 +201,15 @@ button.orange,.orange{background:#9b2c2c;border-color:#9b2c2c;color:#fff}
 <header>
 <div class="eyebrow" id="mSubtitle">同盟法規・即時查閱</div>
 <h1 id="mTitle">同盟土法 V3</h1>
-<div class="meta"><span><span id="lDate">生效日期</span>：<span id="mDate"></span></span><span><span id="lArea">適用地區</span>：<span id="mArea">全地圖</span></span><span><span id="lAuthor">著作人</span>：<span id="mAuthor"></span></span></div>
+<div class="meta"><span><span id="lDate">生效日期</span>：<span id="mDate"></span></span><span><span id="lArea">適用地區</span>：<span id="mArea">全地圖</span></span><span><span id="lAuthor">著作人</span>：<span id="mAuthor"></span></span><span id="mCounts"></span></div>
 <div class="notice"><strong><span id="lNotice">生效公告</span>：</strong><span id="mNotice"></span></div>
 <div class="info">
 <div><small id="lChief">主責土地官</small><strong id="mChief"></strong></div>
 <div><small id="lDeputy">代理土地官</small><strong id="mDeputy"></strong></div>
-<div><small id="lChapters">章節</small><strong id="mCounts"></strong></div>
+<div><small>土地問題聯絡</small><strong id="mContactCard"></strong> <button class="small" id="copyContact2" style="min-height:30px;padding:2px 10px">複製</button></div>
 <div><small id="mAppendixLabel">附則</small><strong id="mAppendixCount"></strong></div>
 </div>
-<div class="notice" style="background:#f0fdf4;border-left-color:#22c55e"><strong><span id="lContact">土地問題可聯絡</span>：</strong><span id="mContact"></span> <button class="small" id="copyContact" style="min-height:34px;padding:4px 12px">複製</button></div>
+<div class="notice" style="display:none"><strong><span id="lContact">土地問題可聯絡</span>：</strong><span id="mContact"></span> <button class="small" id="copyContact" style="min-height:34px;padding:4px 12px">複製</button></div>
 <div class="actions">
 <div class="fontctl"><span class="fl" id="lFont">字體</span><span aria-hidden="true" style="font-size:13px">A</span><input type="range" id="fontRange" min="14" max="22" step="1" value="16" aria-label="字體大小"><span aria-hidden="true" style="font-size:20px;font-weight:700">A</span><span class="fv" id="fontVal">16</span></div>
 <select id="langSel" aria-label="語言 / Language"><option value="zh-Hant">中文繁體（香港）</option><option value="zh-Hans">中文簡體（中國）</option><option value="en-GB">English (UK)</option></select>
@@ -332,7 +356,7 @@ function renderMeta(){
   $("mTitle").textContent=tr(META.title);$("mSubtitle").textContent=tr(META.subtitle);
   $("lDate").textContent=tr(lb.date);$("lArea").textContent=tr(lb.area);$("lAuthor").textContent=tr(lb.author);
   $("lNotice").textContent=tr(lb.notice);$("lChief").textContent=tr(lb.chief);$("lDeputy").textContent=tr(lb.deputy);
-  $("lChapters").textContent=tr(lb.chapters);$("lContact").textContent=tr(lb.contact);$("lFont").textContent=tr(lb.font);
+  if($("lChapters"))$("lChapters").textContent=tr(lb.chapters);$("lContact").textContent=tr(lb.contact);$("lFont").textContent=tr(lb.font);
   $("transNote").style.display=LANG==="zh-Hant"?"none":"flex";
   $("transNoteText").textContent=tr(lb.transNote||"翻譯未必準確，如有問題，請聯絡土地官查詢。");
   $("adminBtn").textContent=tr(lb.admin);$("q").placeholder=tr(lb.search);
@@ -344,7 +368,7 @@ function renderMeta(){
     ? tr(lb.chief+" "+(META.chief||"")+"／"+lb.deputy+" "+(META.deputy||""))
     : tr(META.contact);$("mDeputy").textContent=tr(META.deputy);
   const total=DATA.reduce((s,c)=>s+c.articles.length,0);
-  $("mCounts").textContent=DATA.length+" "+tr(lb.chapterUnit)+"・"+total+" "+tr(lb.articleUnit);
+  const mc=$("mCounts");if(mc)mc.textContent=DATA.length+" "+tr(lb.chapterUnit)+"・"+total+" "+tr(lb.articleUnit);
   $("mAppendixLabel").textContent=tr(META.appendixTitle||"附則");
   $("mAppendixTitle").textContent=tr(META.appendixTitle||"附則");
   $("mAppendixCount").textContent=(META.appendix||[]).length+" "+tr(lb.itemUnit);
@@ -364,9 +388,15 @@ function render(){
     if(!arts.length)return;total+=arts.length;
     html+=`<section id="ch-section-${i}"><div class="chhead"><h2><span>${hl(tr(label),q)}</span>${hl(tr(ch.title),q)}</h2><span class="count">${esc(tr(L().perChapter))} ${arts.length} ${esc(tr(L().articleUnit))}</span></div>`;
     arts.forEach(a=>{
-      html+=`<article><span class="badge">${esc(tr("第"+a.n+"條"))}</span><h3>${hl(tr(a.title),q)}</h3>`;
-      if(a.core.length)html+=`<div class="label">${esc(tr(L().core))}</div><ol>${a.core.map(x=>`<li>${hl(tr(x),q)}</li>`).join("")}</ol>`;
-      if(a.penalty.length)html+=`<div class="label red"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg> ${esc(tr(L().penalty))}</div><div class="penalty"><ul>${a.penalty.map(x=>`<li>${hl(tr(x),q)}</li>`).join("")}</ul></div>`;
+      const cats=["保地","飛地","銅地","攻城","工程車","遷城","勢力值","罰則","上訴"].filter(c=>JSON.stringify(a).includes(c));
+      html+=`<article><span class="badge">${esc(tr("第"+a.n+"條"))}</span><h3>${hl(tr(a.title),q)}</h3>${cats.length?`<span class="cats">${cats.map(c=>`<span class="cat">${esc(tr(c))}</span>`).join("")}</span>`:""}`;
+      if(a.core.length){
+        const data=a.core.filter(x=>/→|戰功$/.test(x)),normal=a.core.filter(x=>!/→|戰功$/.test(x));
+        html+=`<div class="label">${esc(tr(L().core))}</div>`;
+        if(normal.length)html+=`<ul class="rules">${normal.map(x=>`<li>${hl(tr(x),q)}</li>`).join("")}</ul>`;
+        if(data.length)html+=`<table class="dtable"><thead><tr><th>項目</th><th>門檻／上限</th></tr></thead><tbody>${data.map(x=>{const m=x.split("→");const m2=x.match(/^(.+?)\s+([\d,]+戰功)$/);const l=m.length>1?m[0].trim():(m2?m2[1]:x);const r=m.length>1?m[1].trim():(m2?m2[2]:"");return `<tr><td>${hl(tr(l),q)}</td><td><b>${hl(tr(r),q)}</b></td></tr>`}).join("")}</tbody></table>`;
+      }
+      if(a.penalty.length)html+=`<div class="label red"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg> ${esc(tr(L().penalty))}</div><div class="penalty"><ul class="dash">${a.penalty.map(x=>`<li>${hl(tr(x),q)}</li>`).join("")}</ul></div>`;
       html+="</article>";
     });
     html+="</section>";
@@ -533,6 +563,8 @@ async function saveEditor(isReset){
     if(btn){btn.disabled=false;btn.textContent="儲存並同步"}
   }
 }
+setInterval(()=>{const c=$("mContactCard");if(c&&typeof META!=="undefined")c.textContent=META.deputy||""},800);
+$("copyContact2").onclick=async()=>{try{await navigator.clipboard.writeText($("mContactCard").textContent);toast("已複製到剪貼簿："+$("mContactCard").textContent)}catch{}};
 $("copyContact").onclick=async()=>{try{await navigator.clipboard.writeText($("mContact").textContent);toast("已複製聯絡人")}catch{}};
 $("maintOk").onclick=()=>{$("maintModal").classList.remove("open");document.body.style.overflow=""};
 $("maintPwEye").onclick=()=>{const i=$("maintPw");i.type=i.type==="password"?"text":"password";i.focus()};
@@ -602,6 +634,18 @@ fetch("/api/data").then(r=>r.json()).then(j=>{
    if(el)el.scrollIntoView({behavior:"smooth"});
   });
  },600);
+})();
+</script>
+
+<script>
+(function(){
+ const bar=document.createElement("div");bar.id="mobileBar";
+ bar.innerHTML=`<div class="sb-stamp" style="width:34px;height:34px;font-size:17px">土</div><b style="font-family:'Noto Serif TC',serif">同盟土法</b><span style="flex:1"></span><button id="mbNav">章節目錄</button><button id="mbAdmin">管理員</button>`;
+ document.body.prepend(bar);
+ const sb=document.getElementById("sidebar");
+ document.getElementById("mbNav").onclick=()=>sb.classList.toggle("open");
+ document.getElementById("mbAdmin").onclick=()=>document.getElementById("adminBtn").click();
+ sb.addEventListener("click",e=>{if(e.target.closest(".sb-nav button"))sb.classList.remove("open")});
 })();
 </script>
 </body>
