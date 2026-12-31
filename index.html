@@ -39,6 +39,10 @@ button:active{transform:scale(.98)}button:disabled{opacity:.55}
 .clear{position:absolute;right:4px;top:3px;border:0;background:transparent;font-size:22px;padding:6px 14px;min-height:42px;display:none}
 .tools{display:flex;gap:10px;align-items:center;margin-top:10px;transition:all .25s}
 .toolbar.slim .row{display:none}
+.toolbar.slim{display:flex;gap:10px;align-items:center}
+.toolbar.slim .search{flex:1}
+.toolbar.slim .tools{margin-top:0}
+.toolbar.slim #nav{width:auto;max-width:42vw}
 .toolbar.slim{padding-top:8px;padding-bottom:6px}
 .row{display:flex;gap:6px;overflow-x:auto;flex:1;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .row::-webkit-scrollbar{display:none}
@@ -243,6 +247,13 @@ async function translateAllToEn(){
   try{localStorage.setItem("tuFaEn2",JSON.stringify(enMap))}catch{}
   return {total:todo.length,failed};
 }
+function fixText(t){
+  return t
+    .replace("管理層可依第 10 條加罰","管理層可依第 11 條加罰")
+    .replace(/^-九銅 45000戰功$/,"九銅 45,000戰功")
+    .replace(/^-十銅 60000戰功$/,"十銅 60,000戰功")
+    .replace(/^非特殊情況，盟友戰平不得搶地$/,"非特殊情況，盟友戰平不得搶地。");
+}
 function normalize(){
   META={...structuredClone(DEFAULT_META),...META,labels:{...DEFAULT_META.labels,...(META.labels||{})}};if(META.labels.contact==="土地問題聯絡人")META.labels.contact="土地問題可聯絡";
   let n=0;
@@ -250,8 +261,8 @@ function normalize(){
     title:String(ch.title||"未命名章節"),
     articles:(Array.isArray(ch.articles)?ch.articles:[]).filter(a=>!((!a.title||a.title==="未命名條例")&&!(a.core||[]).length&&!(a.penalty||[]).length)).map(a=>({
       n:++n,title:String(a.title||"未命名條例"),
-      core:Array.isArray(a.core)?a.core.map(String):[],
-      penalty:Array.isArray(a.penalty)?a.penalty.map(String):[]
+      core:Array.isArray(a.core)?a.core.map(x=>fixText(String(x))):[],
+      penalty:Array.isArray(a.penalty)?a.penalty.map(x=>fixText(String(x))):[]
     }))
   }));
 }
