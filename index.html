@@ -144,7 +144,6 @@ button.orange,.orange{background:#9b2c2c;border-color:#9b2c2c;color:#fff}
  body{display:flex;align-items:flex-start}
  #sidebar{display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;width:258px;flex:0 0 258px;background:#fbf7ee;border-right:1px solid #e3d9c6;padding:22px 18px;overflow-y:auto}
  #mainWrap{flex:1;min-width:0}
- .actions{display:none}
  .toolbar .search{display:none}
  .toolbar{top:0}
 }
@@ -307,7 +306,7 @@ function collectTexts(){
   const texts=new Set();
   const add=v=>{if(v&&/[\u4e00-\u9fff]/.test(v))texts.add(String(v))};
   Object.values(L()).forEach(add);
-  [META.title,META.subtitle,META.date,META.area,META.author,META.notice,META.chief,META.deputy,META.contact,META.appendixTitle,META.maintenanceText,META.maintenanceTime,"正在維護，目前暫時無法進入，請留意最新更新。","如有疑問請找著作人-"+(META.author||"鯊")+"查詢"].forEach(add);
+  [META.title,META.subtitle,META.date,META.area,META.author,META.notice,META.chief,META.deputy,META.contact,META.appendixTitle,META.maintenanceText,META.maintenanceTime,"章節目錄","典章查閱系統","搜尋條號、章節或關鍵字…","正在維護，目前暫時無法進入，請留意最新更新。","如有疑問請找著作人-"+(META.author||"鯊")+"查詢"].forEach(add);
   (META.appendix||[]).forEach(add);(META.changelog||[]).forEach(add);chips.forEach(add);
   DATA.forEach((ch,i)=>{add(chapterLabel(i));add(ch.title);ch.articles.forEach(a=>{add("第"+a.n+"條");add(a.title);a.core.forEach(add);a.penalty.forEach(add)})});
   return texts;
@@ -608,29 +607,27 @@ fetch("/api/data").then(r=>r.json()).then(j=>{
  sb.innerHTML=`<div class="sb-logo"><div class="sb-stamp">土</div><div><b id="sbTitle">同盟土法</b><small>典章查閱系統</small></div><button id="sbClose" aria-label="關閉目錄" style="margin-left:auto;border:1px solid #e3d9c6;background:#fff;border-radius:9px;width:38px;height:38px;font-size:18px;cursor:pointer">×</button></div>
  <input id="sbSearch" type="search" placeholder="搜尋條號、章節或關鍵字…">
  <div class="sb-label">章節目錄</div><nav class="sb-nav" id="sbNav"></nav>
- <div class="sb-foot">
-  <select id="sbLang"><option value="zh-Hant">繁體（香港）</option><option value="zh-Hans">简体（中国）</option><option value="en-GB">English (UK)</option></select>
-  <button id="sbAdmin">✎ 管理員修改</button>
- </div>`;
+`;
  document.body.prepend(sb);
  const q=document.getElementById("q"),sbs=document.getElementById("sbSearch");
  sbs.addEventListener("input",()=>{q.value=sbs.value;q.dispatchEvent(new Event("input",{bubbles:true}))});
  q.addEventListener("input",()=>{if(sbs.value!==q.value)sbs.value=q.value});
- const lang=document.getElementById("langSel"),sbl=document.getElementById("sbLang");
- sbl.value=lang.value;
- sbl.addEventListener("change",()=>{lang.value=sbl.value;lang.dispatchEvent(new Event("change",{bubbles:true}))});
- lang.addEventListener("change",()=>sbl.value=lang.value);
- document.getElementById("sbAdmin").onclick=()=>document.getElementById("adminBtn").click();
+
 
  let built="";
  setInterval(()=>{
   if(typeof DATA==="undefined"||!DATA.length)return;
-  const key=DATA.map(c=>c.title+c.articles.length).join("|")+(META.title||"");
+  const key=DATA.map(c=>c.title+c.articles.length).join("|")+(META.title||"")+(typeof LANG!=="undefined"?LANG:"");
   if(key===built)return;built=key;
-  document.getElementById("sbTitle").textContent=META.title||"同盟土法";
+  const T=t=>(typeof tr==="function"?tr(t):t);
+  document.getElementById("sbTitle").textContent=T(META.title||"同盟土法");
+  const sl=document.querySelector(".sb-label");if(sl)sl.textContent=T("章節目錄");
+  const ss=document.querySelector(".sb-logo small");if(ss)ss.textContent=T("典章查閱系統");
+  const si=document.getElementById("sbSearch");if(si)si.placeholder=T("搜尋條號、章節或關鍵字…");
+  const mb=document.getElementById("mbNav");if(mb)mb.textContent=T("章節目錄");
   document.getElementById("sbNav").innerHTML=DATA.map((ch,i)=>
-   `<button data-i="${i}"><span class="num">${String(i+1).padStart(2,"0")}</span><span>${ch.title}</span><span class="cnt">${ch.articles.length}</span></button>`).join("")
-   +`<button data-app="1"><span class="num">—</span><span>${META.appendixTitle||"附則"}</span><span class="cnt">${(META.appendix||[]).length}</span></button>`;
+   `<button data-i="${i}"><span class="num">${String(i+1).padStart(2,"0")}</span><span>${T(ch.title)}</span><span class="cnt">${ch.articles.length}</span></button>`).join("")
+   +`<button data-app="1"><span class="num">—</span><span>${T(META.appendixTitle||"附則")}</span><span class="cnt">${(META.appendix||[]).length}</span></button>`;
   document.querySelectorAll("#sbNav button").forEach(b=>b.onclick=()=>{
    const el=b.dataset.app?document.getElementById("appendix-section"):document.getElementById("ch-section-"+b.dataset.i);
    if(el)el.scrollIntoView({behavior:"smooth"});
