@@ -160,6 +160,7 @@ details.chapter>summary::-webkit-details-marker{display:none}
 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg><h2 style="margin:6px 0" id="maintTitle">正在維護</h2>
 <p id="maintText" style="color:#44403c"></p>
 <p id="maintTime" style="color:#78716c;font-size:14px"></p>
+<p id="maintFoot" style="color:#78716c;font-size:14px"></p>
 <div id="maintPwBox" style="display:none;margin-top:16px;text-align:left">
 <p style="color:#78716c;font-size:14px;margin:0 0 8px">管理員可輸入密碼進入：</p>
 <div style="display:flex;gap:8px;align-items:stretch">
@@ -222,7 +223,7 @@ function collectTexts(){
   const texts=new Set();
   const add=v=>{if(v&&/[\u4e00-\u9fff]/.test(v))texts.add(String(v))};
   Object.values(L()).forEach(add);
-  [META.title,META.subtitle,META.date,META.area,META.author,META.notice,META.chief,META.deputy,META.contact,META.appendixTitle,META.maintenanceText,META.maintenanceTime].forEach(add);
+  [META.title,META.subtitle,META.date,META.area,META.author,META.notice,META.chief,META.deputy,META.contact,META.appendixTitle,META.maintenanceText,META.maintenanceTime,"正在維護，目前暫時無法進入，請留意最新更新。","如有疑問請找著作人-"+(META.author||"鯊")+"查詢"].forEach(add);
   (META.appendix||[]).forEach(add);(META.changelog||[]).forEach(add);chips.forEach(add);
   DATA.forEach((ch,i)=>{add(chapterLabel(i));add(ch.title);ch.articles.forEach(a=>{add("第"+a.n+"條");add(a.title);a.core.forEach(add);a.penalty.forEach(add)})});
   return texts;
@@ -262,7 +263,8 @@ function renderMeta(){
     $("maintOk").style.display=blocked?"none":"";
     $("maintPwBox").style.display=blocked?"block":"none";
     $("maintTitle").textContent=tr(L().maintTitle);$("maintOk").textContent=tr(L().maintOk);
-    $("maintText").textContent=tr(META.maintenanceText||"正在維護，目前版本僅供參考，請留意最新更新。");
+    $("maintText").textContent=blocked?tr("正在維護，目前暫時無法進入，請留意最新更新。"):tr(META.maintenanceText||"正在維護，目前版本僅供參考，請留意最新更新。");
+    $("maintFoot").textContent=tr("如有疑問請找著作人-"+(META.author||"鯊")+"查詢");
     $("maintTime").textContent=META.maintenanceTime?(tr(L().maintTime)+"："+tr(META.maintenanceTime)):"";
     $("maintModal").style.background=blocked?"#fafaf9":"";document.body.style.overflow=blocked?"hidden":"";$("maintModal").classList.add("open");
   }
