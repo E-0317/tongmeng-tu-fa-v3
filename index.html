@@ -196,6 +196,7 @@ ul.dash li::before{content:"–";position:absolute;left:0;color:#9b2c2c}
  .info{grid-template-columns:1fr 1fr}
 }
 @media(min-width:1025px){#sbClose{display:none}}
+@media(max-width:1024px){#deskAdmin{display:none}}
 </style>
 </head>
 <body>
@@ -221,7 +222,7 @@ ul.dash li::before{content:"–";position:absolute;left:0;color:#9b2c2c}
 <div class="actions">
 <div class="fontctl"><span class="fl" id="lFont">字體</span><span aria-hidden="true" style="font-size:13px">A</span><input type="range" id="fontRange" min="14" max="22" step="1" value="16" aria-label="字體大小"><span aria-hidden="true" style="font-size:20px;font-weight:700">A</span><span class="fv" id="fontVal">16</span></div>
 <select id="langSel" aria-label="語言 / Language"><option value="zh-Hant">中文繁體（香港）</option><option value="zh-Hans">中文簡體（中國）</option><option value="en-GB">English (UK)</option></select>
-<button id="adminBtn" style="color:#57534e">管理員修改</button>
+<button id="adminBtn" style="display:none">管理員修改</button>
 </div>
 </header>
 
@@ -547,10 +548,17 @@ function edAction(act,ci,ai,btn){
   else if(act==="upArt"&&ai>0){const a=chs[ci].articles;[a[ai-1],a[ai]]=[a[ai],a[ai-1]];}
   else if(act==="downArt"&&ai<chs[ci].articles.length-1){const a=chs[ci].articles;[a[ai+1],a[ai]]=[a[ai],a[ai+1]];}
   renderEditor(true);
-  // open the affected chapter after structural change
+  // open the affected chapter and scroll the editor view to follow it
   const det=document.querySelectorAll("details.chapter");
-  const idx=act==="addCh"?det.length-1:ci;
-  if(det[idx])det[idx].open=true;
+  let idx=act==="addCh"?det.length-1:ci;
+  if(act==="upCh")idx=ci-1;
+  if(act==="downCh")idx=ci+1;
+  if(det[idx]){
+    det[idx].open=true;
+    det[idx].scrollIntoView({behavior:"smooth",block:"start"});
+    det[idx].style.outline="2px solid #9b2c2c";
+    setTimeout(()=>det[idx].style.outline="",1600);
+  }
 }
 async function saveEditor(isReset){
   edRenumber();
@@ -641,6 +649,10 @@ fetch("/api/data").then(r=>r.json()).then(j=>{
  const bar=document.createElement("div");bar.id="mobileBar";
  bar.innerHTML=`<div class="sb-stamp" style="width:34px;height:34px;font-size:17px">土</div><b style="font-family:'Noto Serif TC',serif">同盟土法</b><span style="flex:1"></span><button id="mbNav">章節目錄</button><button id="mbAdmin">管理員</button>`;
  document.body.prepend(bar);
+ const desk=document.createElement("button");desk.id="deskAdmin";desk.textContent="管理員";
+ desk.style.cssText="position:fixed;top:14px;right:16px;z-index:40;border:1px solid #e3d9c6;background:#fff;border-radius:9px;padding:8px 14px;font:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(90,70,40,.12)";
+ desk.onclick=()=>document.getElementById("adminBtn").click();
+ document.body.appendChild(desk);
  const sb=document.getElementById("sidebar");
  const bd=document.createElement("div");bd.id="sbBackdrop";
  bd.style.cssText="display:none;position:fixed;inset:0;background:rgba(31,27,22,.45);z-index:55";
