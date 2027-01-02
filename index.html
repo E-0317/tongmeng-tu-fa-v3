@@ -307,7 +307,7 @@ function collectTexts(){
   const texts=new Set();
   const add=v=>{if(v&&/[\u4e00-\u9fff]/.test(v))texts.add(String(v))};
   Object.values(L()).forEach(add);
-  [META.title,META.subtitle,META.date,META.area,META.author,META.notice,META.chief,META.deputy,META.contact,META.appendixTitle,META.maintenanceText,META.maintenanceTime,"章節目錄","典章查閱系統","搜尋條號、章節或關鍵字…","正在維護，目前暫時無法進入，請留意最新更新。","如有疑問請找著作人-"+(META.author||"鯊")+"查詢"].forEach(add);
+  [META.title,META.subtitle,META.date,META.area,META.author,META.notice,META.chief,META.deputy,META.contact,META.appendixTitle,META.maintenanceText,META.maintenanceTime,"每塊所需戰功","對應勢力值上限","章節目錄","典章查閱系統","搜尋條號、章節或關鍵字…","正在維護，目前暫時無法進入，請留意最新更新。","如有疑問請找著作人-"+(META.author||"鯊")+"查詢"].forEach(add);
   (META.appendix||[]).forEach(add);(META.changelog||[]).forEach(add);chips.forEach(add);
   DATA.forEach((ch,i)=>{add(chapterLabel(i));add(ch.title);ch.articles.forEach(a=>{add("第"+a.n+"條");add(a.title);a.core.forEach(add);a.penalty.forEach(add)})});
   return texts;
@@ -403,7 +403,7 @@ function render(){
         const data=a.core.filter(x=>/→|戰功$/.test(x)),normal=a.core.filter(x=>!/→|戰功$/.test(x));
         html+=`<div class="label">${esc(tr(L().core))}</div>`;
         if(normal.length)html+=`<ul class="rules">${normal.map(x=>`<li>${hl(tr(x),q)}</li>`).join("")}</ul>`;
-        if(data.length)html+=`<table class="dtable"><thead><tr><th>項目</th><th>門檻／上限</th></tr></thead><tbody>${data.map(x=>{const m=x.split("→");const m2=x.match(/^(.+?)\s+([\d,]+戰功)$/);const l=m.length>1?m[0].trim():(m2?m2[1]:x);const r=m.length>1?m[1].trim():(m2?m2[2]:"");return `<tr><td>${hl(tr(l),q)}</td><td><b>${hl(tr(r),q)}</b></td></tr>`}).join("")}</tbody></table>`;
+        if(data.length)html+=`<table class="dtable"><thead><tr><th>項目</th><th>${tr(data.some(x=>x.includes("→"))?"對應勢力值上限":"每塊所需戰功")}</th></tr></thead><tbody>${data.map(x=>{const m=x.split("→");const m2=x.match(/^(.+?)\s+([\d,]+戰功)$/);const l=m.length>1?m[0].trim():(m2?m2[1]:x);const r=m.length>1?m[1].trim():(m2?m2[2]:"");return `<tr><td>${hl(tr(l),q)}</td><td><b>${hl(tr(r),q)}</b></td></tr>`}).join("")}</tbody></table>`;
       }
       if(a.penalty.length)html+=`<div class="label red"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg> ${esc(tr(L().penalty))}</div><div class="penalty"><ul class="dash">${a.penalty.map(x=>`<li>${hl(tr(x),q)}</li>`).join("")}</ul></div>`;
       html+="</article>";
